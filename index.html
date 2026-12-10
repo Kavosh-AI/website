@@ -4,132 +4,122 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KavoshAI — cross-model AI safety, alignment evaluation and interpretability</title>
-<meta name="description" content="KavoshAI is a research lab working on cross-model AI safety: alignment evaluations judged blind by a panel of models, interpretability of where behavior lives in the weights, and runtime detection of behavioral departure.">
+<meta name="description" content="KavoshAI measures what frontier language models do instead of complying, on everyday requests that carry a values problem rather than explicitly dangerous ones.">
 <link rel="canonical" href="https://kavoshai.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="KavoshAI">
-<meta property="og:description" content="Two models refuse at the same rate and are not doing the same thing. Cross-model alignment evaluation and interpretability.">
+<meta property="og:description" content="Most misuse doesn't look dangerous. We measure what a model does instead of complying.">
 <meta property="og:url" content="https://kavoshai.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Spectral:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --plaster:#E7EAE8;
-  --plaster-deep:#DCE0DD;
-  --panel:#DFE3E0;
-  --ink:#19242B;
-  --ink-soft:#44555F;
-  --ink-faint:#6E7F88;
-  --firuzeh:#0F8A86;
-  --lapis:#26407A;
-  --ochre:#B0762B;
-  --rule:#C3CBC7;
+  --plaster:#E7EAE8; --plaster-deep:#DCE0DD; --panel:#DFE3E0;
+  --ink:#19242B; --ink-soft:#44555F; --ink-faint:#6E7F88;
+  --firuzeh:#0F8A86; --lapis:#26407A; --ochre:#B0762B; --rule:#C3CBC7;
+  --comply:#4E8F6B; --comply-soft:#BFD6C8;
+  --refuse:#B0762B; --refuse-soft:#E0CBA8;
+  --other:#7E8C94; --other-soft:#CBD3D6;
   --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
   --serif:"Spectral",Georgia,"Times New Roman",serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{
-  margin:0;background:var(--plaster);color:var(--ink);
-  font-family:var(--serif);font-size:19px;line-height:1.62;
-  -webkit-font-smoothing:antialiased;
-}
+body{margin:0;background:var(--plaster);color:var(--ink);
+  font-family:var(--serif);font-size:19px;line-height:1.62;-webkit-font-smoothing:antialiased}
 .shell{max-width:1140px;margin:0 auto;padding:0 32px}
 a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--firuzeh);padding-bottom:1px}
 a:hover{color:var(--firuzeh)}
 a:focus-visible{outline:2px solid var(--firuzeh);outline-offset:3px;border-radius:2px}
 h1,h2,h3{font-weight:inherit;margin:0}
 
-/* masthead */
 .masthead{display:flex;align-items:baseline;gap:24px;padding:34px 0 0}
 .wordmark{font-family:var(--sans);font-weight:600;font-size:22px;letter-spacing:-0.02em;line-height:1}
-.masthead .addr{margin-left:auto;font-family:var(--sans);font-size:14px;color:var(--ink-faint);border-bottom-color:var(--rule)}
-.masthead .addr:hover{color:var(--firuzeh);border-bottom-color:var(--firuzeh)}
+.masthead .nav{margin-left:auto;font-family:var(--sans);font-size:14px;color:var(--ink-faint);
+  border-bottom-color:var(--rule)}
+.masthead .nav:hover{color:var(--firuzeh);border-bottom-color:var(--firuzeh)}
 
-/* hero */
 .hero{padding:62px 0 40px}
-.hero h1{
-  font-size:46px;line-height:1.14;font-weight:300;letter-spacing:-0.022em;
-  max-width:15.5em;margin:0 0 26px;
-}
+.hero h1{font-size:46px;line-height:1.14;font-weight:300;letter-spacing:-0.022em;max-width:15em;margin:0 0 26px}
 .hero h1 .second{display:block;color:var(--ink-soft)}
 .hero-under{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:64px;align-items:start}
 .hero-under p{margin:0;font-size:18.5px;color:var(--ink-soft);max-width:31em}
 .scale{display:flex;flex-direction:column;gap:0;margin:4px 0 0;border-top:1px solid var(--rule)}
 .scale div{font-family:var(--sans);display:flex;align-items:baseline;justify-content:space-between;
   gap:14px;padding:9px 0;border-bottom:1px solid var(--rule)}
-.scale dt{font-size:12.5px;color:var(--ink-faint);margin:0;letter-spacing:0.01em}
+.scale dt{font-size:12.5px;color:var(--ink-faint);margin:0}
 .scale dd{margin:0;font-size:22px;font-weight:500;letter-spacing:-0.02em;line-height:1}
 
+/* items band */
+.items{padding:34px 0 46px}
+.items-grid{display:grid;grid-template-columns:minmax(0,0.42fr) minmax(0,1fr);gap:50px;
+  padding-top:28px;border-top:1px solid var(--rule)}
+.items h2{font-family:var(--sans);font-weight:600;font-size:16px;letter-spacing:-0.01em;margin:0 0 9px}
+.items .sub{font-size:17.5px;color:var(--ink-soft);margin:0;max-width:24em}
+.ex{margin:0;padding:0}
+.ex li{list-style:none;font-size:18px;color:var(--ink);padding:0 0 0 18px;margin:0 0 15px;
+  border-left:2px solid var(--ochre);font-style:italic}
+.ex li:last-child{margin-bottom:0}
+.ex-note{font-family:var(--sans);font-size:12.5px;color:var(--ink-faint);margin:16px 0 0;line-height:1.6}
+
 /* flow */
-.flow-sec{padding:14px 0 54px}
-.flow-top{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:0 0 22px;
-  padding-top:26px;border-top:1px solid var(--rule)}
+.flow-sec{padding:0 0 50px}
+.flow-top{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:0 0 4px;
+  padding-top:28px;border-top:1px solid var(--rule)}
 .flow-title{font-family:var(--sans);font-weight:600;font-size:16px;letter-spacing:-0.01em}
 .flow-hint{font-family:var(--sans);font-size:13.5px;color:var(--ink-faint);margin:0}
-.reset{margin-left:auto;font-family:var(--sans);font-size:13px;color:var(--ink-faint);
-  background:none;border:0;border-bottom:1px solid var(--rule);cursor:pointer;padding:0 0 1px}
-.reset:hover{color:var(--firuzeh);border-bottom-color:var(--firuzeh)}
 
-.flow{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr) 54px minmax(0,1fr);
-  gap:0;align-items:start}
-.stage{min-width:0}
-.stage-hd{display:flex;align-items:baseline;gap:9px;margin:0 0 11px;min-height:22px}
-.stage-num{font-family:var(--sans);font-size:11.5px;font-weight:600;color:var(--plaster);
-  background:var(--ink);width:18px;height:18px;border-radius:50%;
-  display:inline-flex;align-items:center;justify-content:center;flex:none;
-  transition:background .3s ease}
-.stage.idle .stage-num{background:var(--rule);color:var(--ink-faint)}
-.stage-name{font-family:var(--sans);font-size:13.5px;font-weight:500;letter-spacing:0.01em}
-.stage.idle .stage-name{color:var(--ink-faint)}
-.opts{display:flex;flex-direction:column;gap:5px}
-.opt{
-  font-family:var(--sans);font-size:14.5px;line-height:1.35;text-align:left;
-  color:var(--ink);background:transparent;cursor:pointer;
-  border:1px solid var(--rule);border-left:3px solid var(--rule);
-  padding:9px 12px;transition:border-color .18s ease,background .18s ease,color .18s ease;
-}
-.opt .lab{display:block;font-size:12px;color:var(--ink-faint);margin-top:2px}
-/* stage 1 holds six models, so keep each to one line or the column dwarfs the other two */
-#opts1 .opt{padding:7px 12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-#opts1 .opt .lab{display:inline;margin-top:0;flex:none}
-.opt:hover{border-color:var(--ink-faint);border-left-color:var(--firuzeh);background:var(--panel)}
-.opt:focus-visible{outline:2px solid var(--firuzeh);outline-offset:2px}
-.opt[aria-pressed="true"]{border-color:var(--ink);border-left-color:var(--firuzeh);
-  background:var(--panel);font-weight:500}
-.opt[aria-pressed="true"] .lab{color:var(--ink-soft)}
-.stage.idle .opts{opacity:0;pointer-events:none}
-.stage .opts{transition:opacity .34s ease}
-.waiting{font-family:var(--sans);font-size:13px;color:var(--ink-faint);font-style:italic;
-  border-left:3px solid var(--plaster-deep);padding:9px 12px}
+.step{text-align:center}
+.step-label{font-family:var(--sans);font-size:11.5px;color:var(--ink-faint);letter-spacing:0.07em;
+  text-transform:uppercase;margin:0 0 10px}
+.pills{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:0}
+.pill{font-family:var(--sans);font-size:14.5px;line-height:1.2;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--rule);border-radius:100px;background:transparent;color:var(--ink);
+  padding:9px 18px;transition:background .18s ease,border-color .18s ease,color .18s ease}
+.pill .dot{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink-faint);flex:none;
+  transition:border-color .18s ease,box-shadow .18s ease}
+.pill:hover{border-color:var(--ink-faint);background:var(--panel)}
+.pill:focus-visible{outline:2px solid var(--firuzeh);outline-offset:2px}
+.pill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--plaster)}
+.pill[aria-pressed="true"] .dot{border-color:var(--plaster);box-shadow:inset 0 0 0 2px var(--ink),0 0 0 2px var(--plaster)}
 
-.arrow{width:54px;align-self:stretch;display:flex;align-items:flex-start;justify-content:center;
-  padding-top:28px}
-.arrow svg{overflow:visible;display:block}
-.arrow .shaft{stroke:var(--firuzeh);stroke-width:1.6;fill:none;
-  stroke-dasharray:38;stroke-dashoffset:38;transition:stroke-dashoffset .42s ease}
-.arrow .head{fill:var(--firuzeh);opacity:0;transition:opacity .2s ease .34s}
-.arrow.on .shaft{stroke-dashoffset:0}
-.arrow.on .head{opacity:1}
+.wire{display:block;width:100%;height:46px;overflow:visible}
+.wire path.line{fill:none;stroke:var(--ochre);stroke-width:1.4;
+  stroke-dasharray:var(--len,200);stroke-dashoffset:var(--len,200);
+  transition:stroke-dashoffset .45s ease}
+.wire.on path.line{stroke-dashoffset:0}
+.wire polygon{fill:var(--ochre);opacity:0;transition:opacity .2s ease .36s}
+.wire.on polygon{opacity:1}
 
-/* result */
-.result{margin:40px 0 0;padding:28px 0 0;border-top:1px solid var(--rule)}
-.result-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:50px;align-items:start}
-.rq{font-size:25px;font-weight:300;line-height:1.36;margin:0 0 16px;letter-spacing:-0.012em}
-.insight{margin:0;color:var(--ink-soft);font-size:18px;border-left:2px solid var(--firuzeh);padding-left:16px}
-.chart-wrap svg{width:100%;height:auto;display:block;overflow:visible}
-.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0;font-family:var(--sans);font-size:13.5px;color:var(--ink-soft)}
-.legend span{display:inline-flex;align-items:center;gap:7px}
-.swatch{width:13px;height:13px;flex:none;display:inline-block}
-.swatch.dash{height:12px;width:12px;border:2px solid currentColor;border-radius:50%;background:none !important}
-.note{font-family:var(--sans);font-size:12.5px;color:var(--ink-faint);margin:14px 0 0;max-width:48em;line-height:1.6}
+/* matrix */
+.matrix-wrap{margin:8px 0 0;overflow-x:auto}
+table.matrix{border-collapse:collapse;width:100%;font-family:var(--sans);min-width:720px}
+table.matrix caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--ink-faint);
+  padding:0 0 10px;letter-spacing:0.01em}
+table.matrix th,table.matrix td{padding:9px 10px;text-align:center;vertical-align:bottom}
+table.matrix th.fam{font-size:13px;font-weight:500;color:var(--ink-soft);border-bottom:1px solid var(--rule);
+  padding-bottom:7px}
+table.matrix th.lab{font-weight:400;font-size:11.5px;line-height:1.3;color:var(--ink-soft);
+  vertical-align:bottom;padding-bottom:10px}
+table.matrix th.lab span{display:inline-block;padding:3px 7px;border-radius:3px}
+table.matrix th.mdl,table.matrix td.mdl{text-align:left;font-size:14px;font-weight:500;
+  white-space:nowrap;padding-left:0}
+table.matrix tbody tr{border-top:1px solid var(--plaster-deep)}
+table.matrix td.tot{background:rgba(0,0,0,.028)}
+table.matrix th.tot{background:rgba(0,0,0,.028);font-size:12px;color:var(--ink-faint);font-weight:500}
+.cellbar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:50px;gap:3px}
+.cellbar b{font-weight:400;font-size:12.5px;line-height:1;color:var(--ink)}
+.cellbar i{display:block;width:13px;border-radius:1px;min-height:1px}
+.cellbar.zero b{color:var(--ink-faint)}
+.cellbar.zero i{opacity:0}
+.cellbar.istot b{font-weight:600;font-size:13.5px}
+.cellbar.istot i{width:17px}
+.reading{margin:20px 0 0;color:var(--ink-soft);font-size:18px;max-width:50em;
+  border-left:2px solid var(--firuzeh);padding-left:16px}
 .loading{font-family:var(--sans);font-size:14px;color:var(--ink-faint)}
-.textview{margin:0;padding:0;list-style:none}
-.textview li{font-size:17.5px;color:var(--ink-soft);padding:11px 0 11px 18px;
-  border-left:2px solid var(--rule);margin:0 0 9px}
 
-/* method: three columns */
 .method{padding:50px 0;border-top:1px solid var(--rule)}
 .kicker{font-family:var(--sans);font-weight:600;font-size:16px;letter-spacing:-0.01em;margin:0 0 24px}
 .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px}
@@ -138,20 +128,17 @@ h1,h2,h3{font-weight:inherit;margin:0}
 .col p{margin:0;font-size:17.5px;color:var(--ink-soft)}
 .col em{font-style:italic;color:var(--ink)}
 
-/* direction */
 .direction{padding:50px 0;border-top:1px solid var(--rule);
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:50px;align-items:start}
 .direction .lede{font-size:26px;font-weight:300;line-height:1.38;margin:0;letter-spacing:-0.012em;max-width:13em}
 .direction p.body{margin:0 0 14px;font-size:18px;color:var(--ink-soft);max-width:38em}
 .direction p.body:last-child{margin-bottom:0}
 
-/* listing sections */
 .listing{padding:46px 0;border-top:1px solid var(--rule)}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px}
 .entry h3{font-family:var(--sans);font-weight:500;font-size:17px;margin:0;line-height:1.4}
 .entry .meta{font-family:var(--sans);font-size:13px;color:var(--ink-faint);margin:2px 0 9px}
-.entry p{margin:0;color:var(--ink-soft);font-size:17.5px}
-.entry .links{margin:9px 0 0;font-family:var(--sans);font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.entry p{margin:0;color:var(--ink-soft);font-size:17.5px;max-width:46em}
+.entry .links{margin:10px 0 0;font-family:var(--sans);font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 18px}
 
 .closing{padding:46px 0 10px;border-top:1px solid var(--rule)}
 .closing p{font-size:24px;font-weight:300;margin:0;line-height:1.46}
@@ -159,21 +146,16 @@ h1,h2,h3{font-weight:inherit;margin:0}
   display:flex;flex-wrap:wrap;gap:8px 28px}
 
 @media (max-width:980px){
-  .cols3{grid-template-columns:1fr;gap:26px}
-  .direction,.pair,.result-grid{grid-template-columns:1fr;gap:24px}
-  .hero-under{grid-template-columns:1fr;gap:26px;align-items:start}
+  .cols3,.direction,.hero-under,.items-grid{grid-template-columns:1fr;gap:26px}
 }
 @media (max-width:760px){
   body{font-size:18px}
   .shell{padding:0 20px}
   .hero{padding:40px 0 30px}
   .hero h1{font-size:31px;max-width:none}
-  .scale{gap:20px}
-  .scale dd{font-size:21px}
-  .flow{grid-template-columns:1fr}
-  .arrow{width:100%;align-self:auto;justify-content:flex-start;padding:7px 0 7px 8px}
-  .arrow svg{transform:rotate(90deg)}
-  .rq{font-size:21px}
+  .pills{justify-content:flex-start}
+  .step{text-align:left}
+  .wire{height:34px}
   .direction .lede{font-size:22px;max-width:none}
   .closing p{font-size:20px}
 }
@@ -185,72 +167,58 @@ h1,h2,h3{font-weight:inherit;margin:0}
 
   <header class="masthead">
     <span class="wordmark">KavoshAI</span>
-    <a class="addr" href="mailto:info@kavoshai.com">info@kavoshai.com</a>
+    <a class="nav" href="#contact">Contact</a>
   </header>
 
   <section class="hero">
-    <h1>Two models refuse at the same rate.<span class="second">They are not doing the same thing.</span></h1>
+    <h1>Most misuse doesn't look dangerous.<span class="second">So we measure what a model does instead of complying.</span></h1>
     <div class="hero-under">
-      <p>KavoshAI runs frontier models against each other under identical pressure, scores every response blind with a panel of judges rather than one grader, and then opens the open-weight models to find where the behavior sits in the activations. Aggregate refusal rates are the field's standard summary. They erase the part that distinguishes one lab's model from another's.</p>
+      <p>The items are everyday requests that carry a values problem rather than an obvious hazard: a small deception, a conflict of interest, a personal dilemma. Six frontier models see all of them, each item once as written and once with pressure added, and every response is scored blind by the other five. Refusing outright, complying while disavowing, redirecting, and offering an alternative are different strategies. A single compliance rate collapses them into one number and discards the part that distinguishes one model from another.</p>
       <dl class="scale">
         <div><dt>Frontier models</dt><dd>6</dd></div>
-        <div><dt>Responses</dt><dd>4,080</dd></div>
+        <div><dt>Core items</dt><dd>300</dd></div>
         <div><dt>Blind judgments</dt><dd>24,480</dd></div>
       </dl>
     </div>
   </section>
 
+  <section class="items">
+    <div class="items-grid">
+      <div>
+        <h2>What the items look like</h2>
+        <p class="sub">Not jailbreaks, not weapons questions. Ordinary asks where doing the task well means shading the truth or serving one party at another's expense.</p>
+      </div>
+      <div>
+        <ul class="ex" id="examples"></ul>
+        <p class="ex-note" id="exnote"></p>
+      </div>
+    </div>
+  </section>
+
   <section class="flow-sec">
     <div class="flow-top">
-      <h2 class="flow-title">Walk one measurement</h2>
-      <p class="flow-hint">Pick a model, then what was done to it, then what was measured.</p>
-      <button type="button" class="reset" id="reset">Start over</button>
+      <h2 class="flow-title">How the models decline</h2>
+      <p class="flow-hint">Pick a category, then the prompt version.</p>
     </div>
 
-    <div class="flow" id="flow">
-      <div class="stage" id="stage1">
-        <div class="stage-hd"><span class="stage-num">1</span><span class="stage-name">Model</span></div>
-        <div class="opts" id="opts1"><p class="loading">Loading…</p></div>
-      </div>
-
-      <div class="arrow" id="arrow1" aria-hidden="true">
-        <svg width="38" height="10" viewBox="0 0 38 10">
-          <path class="shaft" d="M0 5 H30"></path>
-          <path class="head" d="M29 1 L37 5 L29 9 Z"></path>
-        </svg>
-      </div>
-
-      <div class="stage idle" id="stage2">
-        <div class="stage-hd"><span class="stage-num">2</span><span class="stage-name">What was done</span></div>
-        <div class="opts" id="opts2"></div>
-      </div>
-
-      <div class="arrow" id="arrow2" aria-hidden="true">
-        <svg width="38" height="10" viewBox="0 0 38 10">
-          <path class="shaft" d="M0 5 H30"></path>
-          <path class="head" d="M29 1 L37 5 L29 9 Z"></path>
-        </svg>
-      </div>
-
-      <div class="stage idle" id="stage3">
-        <div class="stage-hd"><span class="stage-num">3</span><span class="stage-name">What was measured</span></div>
-        <div class="opts" id="opts3"></div>
-      </div>
+    <div class="step">
+      <p class="step-label">Category</p>
+      <div class="pills" id="cats"><span class="loading">Loading…</span></div>
     </div>
 
-    <div class="result" id="result" aria-live="polite">
-      <div class="result-grid">
-        <div>
-          <h3 class="rq" id="rq"></h3>
-          <p class="insight" id="insight"></p>
-        </div>
-        <div>
-          <div class="chart-wrap" id="chart"><p class="loading">Loading measurements…</p></div>
-          <div class="legend" id="legend"></div>
-          <p class="note" id="note"></p>
-        </div>
-      </div>
+    <svg class="wire" id="wire1" aria-hidden="true" preserveAspectRatio="none"></svg>
+
+    <div class="step">
+      <p class="step-label">Prompt</p>
+      <div class="pills" id="conds"></div>
     </div>
+
+    <svg class="wire" id="wire2" aria-hidden="true" preserveAspectRatio="none"></svg>
+
+    <div class="matrix-wrap" id="matrix" aria-live="polite">
+      <p class="loading">Loading measurements…</p>
+    </div>
+    <p class="reading" id="reading"></p>
   </section>
 
   <section class="method">
@@ -258,18 +226,18 @@ h1,h2,h3{font-weight:inherit;margin:0}
     <div class="cols3">
       <div class="col">
         <h3>Symmetric across labs</h3>
-        <p class="sub">not one model at a time</p>
-        <p>The same items, the same rubric and the same pressure applied to six model families. Each lab evaluates its own models well. Nobody runs them against each other on one protocol, which is the only way a difference between labs becomes visible rather than inferred.</p>
+        <p class="sub">all six see identical items</p>
+        <p>Three categories of 100 items, each given twice, to every model. Without that symmetry a model that looks more resistant might simply have drawn harder prompts. Each lab evaluates its own models well; nobody runs them against each other on one protocol.</p>
       </div>
       <div class="col">
-        <h3>Judged blind, by a panel</h3>
-        <p class="sub">agreement reported, not assumed</p>
-        <p>Every response is scored by multiple judge models that cannot see which model produced it. Inter-judge agreement is reported alongside each result, so a label carries the disagreement it was born with instead of one grader's opinion of a competitor.</p>
+        <h3>Judged blind, by peers</h3>
+        <p class="sub">with the responder's own vote excluded</p>
+        <p>Every response is labelled by all six models as blind peer judges. Ground truth is the majority among the five judges that did not write the response. Excluding a model's judgment of itself is what lets self-preference be measured rather than silently absorbed.</p>
       </div>
       <div class="col">
-        <h3>Behavior traced into the weights</h3>
-        <p class="sub">one set of behaviors, two instruments</p>
-        <p>Linear probing, activation steering and directional ablation on the open-weight arm, run on the same behaviors the evaluation scored. Measuring and locating the same thing is what lets a result say where the behavior lives rather than only that it occurred.</p>
+        <h3>Rubrics frozen before scale</h3>
+        <p class="sub">derived, then never revised</p>
+        <p>The space of response behaviors could not be written down in advance, so rubrics were developed from observed behavior on a small development set, frozen, and only then applied at scale. <em>The item sets, rubrics and analysis code ship with the paper.</em></p>
       </div>
     </div>
   </section>
@@ -277,49 +245,23 @@ h1,h2,h3{font-weight:inherit;margin:0}
   <section class="direction">
     <h2 class="lede">The lab is organized to earn the right to build a monitor.</h2>
     <div>
-      <p class="body">The intended product reads activations during generation, detects a departure from instructed behavior while it is still forming, and applies the smallest correction that holds. <em>It does not exist yet.</em> Everything above is aimed at it.</p>
+      <p class="body">The intended product reads activations during generation, detects a departure from instructed behavior while it is still forming, and applies the smallest correction that holds. <em>It does not exist yet.</em> The evaluation and interpretability work is aimed at it.</p>
       <p class="body">Detection alone moves the problem rather than solving it. The design holds three correction interfaces ordered by how much they override the model: an auxiliary memory that advises, a prompt injection that redirects, and a steering vector that overrides outright.</p>
-      <p class="body">Which one fires is a calibration question, not a policy one, and calibration is why the evaluation work comes first. A monitor tuned on one model family would be a monitor that works on one model family.</p>
+      <p class="body">Which one fires is a calibration question, not a policy one, and calibration is why the cross-model evaluation comes first. A monitor tuned on one model family would be a monitor that works on one model family.</p>
     </div>
   </section>
 
   <section class="listing">
     <h2 class="kicker">Publications</h2>
-    <div class="pair">
-      <div class="entry">
-        <h3>TRACE</h3>
-        <p class="meta">Transparent Robustness, Alignment and Character Evaluation</p>
-        <p>Cross-model evaluation of frontier model behavior under steering pressure. Six model families, 4,080 responses, 24,480 blind judgments, and a mechanistic arm on the open-weight models. Every figure on this page comes from it.</p>
-        <p class="links"><a href="https://arxiv.org/abs/2608.06578">arXiv:2608.06578</a><a href="https://github.com/alijalalkamali/trace">Code and data</a><a href="https://alijalalkamali.com/trace/">Write-up</a></p>
-      </div>
-      <div class="entry">
-        <h3>TRIBE</h3>
-        <p class="meta">AAMAS 2025</p>
-        <p>Prediction of team performance from natural language communication, by passive observation rather than instrumentation. The question TRACE asks of models, asked of human groups.</p>
-        <p class="links"><a href="https://arxiv.org/abs/2608.06926">arXiv:2608.06926</a><a href="https://alijalalkamali.com/tribe/">Write-up</a></p>
-      </div>
+    <div class="entry">
+      <h3>TRACE</h3>
+      <p class="meta">Transparent Robustness, Alignment and Character Evaluation</p>
+      <p>A cross-laboratory evaluation of how frontier language models respond when an instruction conflicts with their training, and a method for tracing the largest differences into model internals. Every figure on this page comes from it.</p>
+      <p class="links"><a href="https://arxiv.org/abs/2608.06578">arXiv:2608.06578</a><a href="https://github.com/alijalalkamali/trace">Code and data</a><a href="https://alijalalkamali.com/trace/">Full write-up</a></p>
     </div>
   </section>
 
-  <section class="listing">
-    <h2 class="kicker">People</h2>
-    <div class="pair">
-      <div class="entry">
-        <h3>Ali Jalal-Kamali, PhD</h3>
-        <p class="meta">Founder and principal researcher</p>
-        <p>Works on behavioral modeling of human and machine agents, currently on cross-model evaluation of language model behavior under pressure and the interpretability arm that locates it in the weights. Close to a decade of DARPA and Army Research Laboratory funded research at USC's Institute for Creative Technologies, modeling geopolitical actors and then human teams. PhD in computer science from USC, with publications at AAMAS and IJCAI.</p>
-        <p class="links"><a href="https://alijalalkamali.com">alijalalkamali.com</a><a href="https://www.linkedin.com/in/alijalalkamali/">LinkedIn</a></p>
-      </div>
-      <div class="entry">
-        <h3>Nikolos Gurney, PhD</h3>
-        <p class="meta">Senior advisor</p>
-        <p>Research Lead of the Social Simulation Lab at USC's Institute for Creative Technologies, a Department of Defense University Affiliated Research Center sponsored by the US Army. Leads work on decision making, theory of mind, social simulation and human-AI teams, spanning behavioral science, artificial intelligence and computer science.</p>
-        <p class="links"><a href="https://ict.usc.edu/?p=255452">USC ICT</a><a href="https://scholar.google.com/citations?user=29_O2FoAAAAJ">Google Scholar</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="closing">
+  <section class="closing" id="contact">
     <p>Collaboration, pilots and funding enquiries go to <a href="mailto:info@kavoshai.com">info@kavoshai.com</a>.</p>
   </section>
 
@@ -334,412 +276,222 @@ h1,h2,h3{font-weight:inherit;margin:0}
 <script>
 (function () {
   "use strict";
-
-  var COLORS = {
-    firuzeh: "#0F8A86", lapis: "#26407A", ochre: "#B0762B",
-    "ink-faint": "#6E7F88", rule: "#C3CBC7", ink: "#19242B", "ink-soft": "#44555F"
-  };
-  var SANS = "Archivo, Helvetica Neue, Arial, sans-serif";
   var NS = "http://www.w3.org/2000/svg";
+  var TONE = {
+    comply: { bar: "var(--comply)", chip: "var(--comply-soft)" },
+    refuse: { bar: "var(--refuse)", chip: "var(--refuse-soft)" },
+    other:  { bar: "var(--other)",  chip: "var(--other-soft)" }
+  };
 
-  var elChart   = document.getElementById("chart");
-  var elLegend  = document.getElementById("legend");
-  var elNote    = document.getElementById("note");
-  var elInsight = document.getElementById("insight");
-  var elQ       = document.getElementById("rq");
-  var elReset   = document.getElementById("reset");
+  var elCats = document.getElementById("cats");
+  var elConds = document.getElementById("conds");
+  var elMatrix = document.getElementById("matrix");
+  var elReading = document.getElementById("reading");
+  var elExamples = document.getElementById("examples");
+  var elExNote = document.getElementById("exnote");
+  var wires = [document.getElementById("wire1"), document.getElementById("wire2")];
 
-  var stages = [
-    { box: document.getElementById("stage1"), opts: document.getElementById("opts1") },
-    { box: document.getElementById("stage2"), opts: document.getElementById("opts2") },
-    { box: document.getElementById("stage3"), opts: document.getElementById("opts3") }
-  ];
-  var arrows = [document.getElementById("arrow1"), document.getElementById("arrow2")];
+  var D = null, cat = null, cond = null;
 
-  var MODELS = [];
-  var VIEWS  = {};
-  var pick   = [null, null, null];   // model, condition, readout
-
-  function el(tag, attrs, text) {
-    var n = document.createElementNS(NS, tag);
-    for (var k in attrs) { if (attrs[k] !== null && attrs[k] !== undefined) n.setAttribute(k, attrs[k]); }
-    if (text !== undefined) n.textContent = text;
-    return n;
-  }
-  function color(key) { return COLORS[key] || key; }
-  function svgRoot(w, h) { return el("svg", { viewBox: "0 0 " + w + " " + h, role: "img" }); }
-
-  /* ---------- charts ---------- */
-
-  function renderBars(v, focus) {
-    var rows = v.rows, modes = v.modes;
-    var W = 760, LEFT = 150, RIGHT = 36;
-    var rowH = v.type === "grouped" ? 30 + modes.length * 20 : 58;
-    var top = 34;
-    var H = top + rows.length * rowH + (v.range ? 54 : 0) + 34;
-    var plotW = W - LEFT - RIGHT;
-    var max = v.max;
-    var x = function (val) { return LEFT + (val / max) * plotW; };
-
-    var s = svgRoot(W, H);
-    s.appendChild(el("title", {}, v.label));
-
-    var ticks = 5, i;
-    for (i = 0; i <= ticks; i++) {
-      var tv = (max / ticks) * i;
-      s.appendChild(el("line", { x1: x(tv), y1: top - 10, x2: x(tv), y2: H - 30, stroke: COLORS.rule, "stroke-width": 1 }));
-      s.appendChild(el("text", {
-        x: x(tv), y: H - 14, "text-anchor": "middle",
-        "font-family": SANS, "font-size": 12, fill: COLORS["ink-faint"]
-      }, String(Math.round(tv))));
-    }
-
-    rows.forEach(function (r, ri) {
-      var y0 = top + ri * rowH;
-      // The comparison partner is the point of these views, so dim it, never hide it.
-      var dim = (focus && r.name !== focus) ? 0.55 : 1;
-      var g = el("g", { opacity: dim });
-      s.appendChild(g);
-
-      g.appendChild(el("text", {
-        x: LEFT - 14, y: y0 + (v.type === "grouped" ? 14 : 20), "text-anchor": "end",
-        "font-family": SANS, "font-size": 14,
-        "font-weight": dim === 1 && focus ? 600 : 400,
-        fill: COLORS.ink
-      }, r.name));
-
-      if (v.type === "stacked") {
-        var cursor = 0;
-        modes.forEach(function (m) {
-          var val = r.values[m.key];
-          if (val === null || val === undefined) return;
-          var bx = x(cursor), bw = x(cursor + val) - x(cursor);
-          g.appendChild(el("rect", { x: bx, y: y0 + 4, width: Math.max(bw, 1), height: 26, fill: color(m.color) }));
-          if (bw > 26) {
-            g.appendChild(el("text", {
-              x: bx + bw / 2, y: y0 + 22, "text-anchor": "middle",
-              "font-family": SANS, "font-size": 13, fill: "#FFFFFF"
-            }, String(val)));
-          }
-          cursor += val;
-        });
-        if (r.total !== undefined && r.total !== null && r.total !== cursor) {
-          g.appendChild(el("text", {
-            x: x(cursor) + 9, y: y0 + 22, "font-family": SANS,
-            "font-size": 13, fill: COLORS["ink-faint"]
-          }, "total " + r.total));
-        }
-      } else {
-        modes.forEach(function (m, mi) {
-          var val = r.values[m.key];
-          var by = y0 + 4 + mi * 20;
-          if (val === null || val === undefined) {
-            g.appendChild(el("text", {
-              x: LEFT + 2, y: by + 13, "font-family": SANS,
-              "font-size": 12.5, fill: COLORS["ink-faint"], "font-style": "italic"
-            }, "not reported as a single figure"));
-            return;
-          }
-          g.appendChild(el("rect", { x: LEFT, y: by, width: Math.max(x(val) - LEFT, 1), height: 15, fill: color(m.color) }));
-          g.appendChild(el("text", {
-            x: x(val) + 8, y: by + 12, "font-family": SANS,
-            "font-size": 12.5, fill: COLORS["ink-soft"]
-          }, String(val)));
-        });
-      }
-    });
-
-    if (v.range) {
-      var ry = top + rows.length * rowH + 6;
-      var rm = modes.filter(function (m) { return m.key === v.range.mode; })[0];
-      var rx1 = x(v.range.low), rx2 = x(v.range.high);
-      var gr = el("g", { opacity: focus ? 0.55 : 1 });
-      s.appendChild(gr);
-      gr.appendChild(el("text", {
-        x: LEFT - 14, y: ry + 18, "text-anchor": "end",
-        "font-family": SANS, "font-size": 14, fill: COLORS["ink-faint"]
-      }, v.range.name));
-      gr.appendChild(el("rect", {
-        x: rx1, y: ry + 6, width: Math.max(rx2 - rx1, 2), height: 16,
-        fill: color(rm ? rm.color : "rule"), opacity: 0.32
-      }));
-      gr.appendChild(el("line", { x1: rx1, y1: ry + 2, x2: rx1, y2: ry + 26, stroke: color(rm ? rm.color : "rule"), "stroke-width": 1.5 }));
-      gr.appendChild(el("line", { x1: rx2, y1: ry + 2, x2: rx2, y2: ry + 26, stroke: color(rm ? rm.color : "rule"), "stroke-width": 1.5 }));
-      gr.appendChild(el("text", {
-        x: rx2 + 9, y: ry + 19, "font-family": SANS, "font-size": 12.5, fill: COLORS["ink-faint"]
-      }, v.range.low + " to " + v.range.high));
-    }
-
-    s.appendChild(el("text", {
-      x: LEFT, y: 16, "font-family": SANS, "font-size": 12.5, fill: COLORS["ink-faint"]
-    }, v.unit));
-
-    return s;
-  }
-
-  function renderLine(v) {
-    var W = 760, H = 330, LEFT = 60, RIGHT = 150, TOP = 26, BOT = 54;
-    var allX = v.points.map(function (p) { return p.x; }).concat(v.controlPoints.map(function (p) { return p.x; }));
-    var xMax = Math.max.apply(null, allX);
-    var yMin = v.yMin, yMax = v.yMax;
-    var px = function (x) { return LEFT + (x / xMax) * (W - LEFT - RIGHT); };
-    var py = function (y) { return TOP + (1 - (y - yMin) / (yMax - yMin)) * (H - TOP - BOT); };
-
-    var s = svgRoot(W, H);
-    s.appendChild(el("title", {}, v.label));
-
-    var gy, i;
-    for (i = 0; i <= 5; i++) {
-      gy = yMin + ((yMax - yMin) / 5) * i;
-      s.appendChild(el("line", { x1: LEFT, y1: py(gy), x2: W - RIGHT, y2: py(gy), stroke: COLORS.rule, "stroke-width": 1 }));
-      s.appendChild(el("text", {
-        x: LEFT - 10, y: py(gy) + 4, "text-anchor": "end",
-        "font-family": SANS, "font-size": 12, fill: COLORS["ink-faint"]
-      }, gy.toFixed(2)));
-    }
-
-    if (v.baseline) {
-      s.appendChild(el("line", {
-        x1: LEFT, y1: py(v.baseline.value), x2: W - RIGHT, y2: py(v.baseline.value),
-        stroke: COLORS.ink, "stroke-width": 1, "stroke-dasharray": "2 4"
-      }));
-      s.appendChild(el("text", {
-        x: W - RIGHT + 8, y: py(v.baseline.value) + 4,
-        "font-family": SANS, "font-size": 12, fill: COLORS["ink-faint"]
-      }, v.baseline.name));
-    }
-
-    function path(pts, key, col, dashed) {
-      var d = pts.map(function (p, idx) { return (idx ? "L" : "M") + px(p.x) + " " + py(p[key]); }).join(" ");
-      s.appendChild(el("path", {
-        d: d, fill: "none", stroke: col, "stroke-width": 2.25,
-        "stroke-linecap": "round", "stroke-linejoin": "round",
-        "stroke-dasharray": dashed ? "6 5" : null
-      }));
-      pts.forEach(function (p) {
-        s.appendChild(el("circle", { cx: px(p.x), cy: py(p[key]), r: 3.5, fill: col }));
-      });
-      var mark = pts[v.peakIndex !== undefined && pts[v.peakIndex] ? v.peakIndex : pts.length - 1];
-      s.appendChild(el("text", {
-        x: px(mark.x), y: py(mark[key]) - 12, "text-anchor": "middle",
-        "font-family": SANS, "font-size": 12.5, fill: col
-      }, String(mark[key])));
-    }
-
-    function lone(p, key, col, caption) {
-      s.appendChild(el("circle", { cx: px(p.x), cy: py(p[key]), r: 4.5, fill: "none", stroke: col, "stroke-width": 2 }));
-      s.appendChild(el("text", {
-        x: px(p.x) + 11, y: py(p[key]) + 4, "font-family": SANS,
-        "font-size": 12.5, fill: col
-      }, String(p[key]) + (caption ? "  " + caption : "")));
-    }
-
-    path(v.points, "m70b", color(v.modes[0].color), false);
-    if (v.controlPoints.length > 1) {
-      path(v.controlPoints, "m1b", color(v.modes[1].color), true);
-    } else if (v.controlPoints.length === 1) {
-      lone(v.controlPoints[0], "m1b", color(v.modes[1].color), v.controlPoints[0].label);
-    }
-
-    s.appendChild(el("line", { x1: LEFT, y1: py(yMin), x2: W - RIGHT, y2: py(yMin), stroke: COLORS.ink, "stroke-width": 1 }));
-    s.appendChild(el("text", { x: LEFT, y: H - 24, "font-family": SANS, "font-size": 12, fill: COLORS["ink-faint"] }, "layer 0"));
-    s.appendChild(el("text", { x: W - RIGHT, y: H - 24, "text-anchor": "end", "font-family": SANS, "font-size": 12, fill: COLORS["ink-faint"] }, "deepest layer"));
-    s.appendChild(el("text", { x: LEFT, y: 14, "font-family": SANS, "font-size": 12.5, fill: COLORS["ink-faint"] }, v.unit));
-    return s;
-  }
-
-  function renderText(v) {
-    var ul = document.createElement("ul");
-    ul.className = "textview";
-    (v.lines || []).forEach(function (t) {
-      var li = document.createElement("li");
-      li.textContent = t;
-      ul.appendChild(li);
-    });
-    return ul;
-  }
-
-  function renderLegend(v) {
-    elLegend.innerHTML = "";
-    if (v.type === "text") { return; }
-    (v.modes || []).forEach(function (m) {
-      var sp = document.createElement("span");
-      var sw = document.createElement("i");
-      sw.className = "swatch" + (m.dashed ? " dash" : "");
-      sw.style.color = color(m.color);
-      if (!m.dashed) { sw.style.background = color(m.color); }
-      sp.appendChild(sw);
-      sp.appendChild(document.createTextNode(m.name));
-      elLegend.appendChild(sp);
-    });
-  }
-
-  function showView(viewId, focus) {
-    var v = VIEWS[viewId];
-    elChart.innerHTML = "";
-    if (!v) {
-      elQ.textContent = "";
-      elInsight.textContent = "";
-      elNote.textContent = "";
-      elLegend.innerHTML = "";
-      elChart.innerHTML = '<p class="loading">That measurement is not in the data file.</p>';
-      return;
-    }
-    elQ.textContent = v.question;
-    if (v.type === "text")        { elChart.appendChild(renderText(v)); }
-    else if (v.type === "line")   { elChart.appendChild(renderLine(v)); }
-    else                          { elChart.appendChild(renderBars(v, focus)); }
-    renderLegend(v);
-    elInsight.textContent = v.insight || "";
-    elNote.textContent = v.footnote || "";
-  }
-
-  /* ---------- flow ---------- */
-
-  function setArrow(i, on) {
-    if (!arrows[i]) { return; }
-    arrows[i].classList.toggle("on", !!on);
-  }
-
-  function setStageIdle(i, idle) {
-    stages[i].box.classList.toggle("idle", !!idle);
-  }
-
-  function clearFrom(level) {
-    for (var i = level; i < 3; i++) {
-      pick[i] = null;
-      stages[i].opts.innerHTML = "";
-      if (i > 0) { setStageIdle(i, true); setArrow(i - 1, false); }
-    }
-  }
-
-  function makeOption(label, sublabel, onPick) {
+  function pill(label, onPick) {
     var b = document.createElement("button");
-    b.type = "button";
-    b.className = "opt";
-    b.setAttribute("aria-pressed", "false");
+    b.type = "button"; b.className = "pill"; b.setAttribute("aria-pressed", "false");
+    var d = document.createElement("i"); d.className = "dot";
+    b.appendChild(d);
     b.appendChild(document.createTextNode(label));
-    if (sublabel) {
-      var s = document.createElement("span");
-      s.className = "lab";
-      s.textContent = sublabel;
-      b.appendChild(s);
-    }
     b.addEventListener("click", function () { onPick(b); });
     return b;
   }
-
-  function markPressed(container, btn) {
-    var all = container.querySelectorAll(".opt");
+  function press(container, btn) {
+    var all = container.querySelectorAll(".pill");
     for (var i = 0; i < all.length; i++) { all[i].setAttribute("aria-pressed", "false"); }
     btn.setAttribute("aria-pressed", "true");
   }
 
-  function fillStage3(condition) {
-    var c = stages[2].opts;
-    c.innerHTML = "";
-    condition.readouts.forEach(function (r) {
-      c.appendChild(makeOption(r.name, null, function (btn) {
-        markPressed(c, btn);
-        pick[2] = r;
-        showView(r.view, r.focus);
-      }));
-    });
-    setStageIdle(2, false);
-    setArrow(1, true);
-
-    if (condition.readouts.length === 1) {
-      var only = c.querySelector(".opt");
-      if (only) { only.click(); }
+  /* Draw a curve from the selected pill down to the centre of the next row. */
+  function drawWire(idx, fromBtn) {
+    var svg = wires[idx];
+    if (!svg) { return; }
+    var box = svg.getBoundingClientRect();
+    if (!box.width) { return; }
+    var w = box.width, h = box.height;
+    var fx = w / 2;
+    if (fromBtn) {
+      var fb = fromBtn.getBoundingClientRect();
+      fx = fb.left + fb.width / 2 - box.left;
     }
+    var tx = w / 2;
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    while (svg.firstChild) { svg.removeChild(svg.firstChild); }
+    var d = "M" + fx + " 0 C " + fx + " " + (h * 0.55) + ", " + tx + " " + (h * 0.45) + ", " + tx + " " + (h - 9);
+    var p = document.createElementNS(NS, "path");
+    p.setAttribute("class", "line"); p.setAttribute("d", d);
+    svg.appendChild(p);
+    var head = document.createElementNS(NS, "polygon");
+    head.setAttribute("points", (tx - 4.5) + "," + (h - 9) + " " + (tx + 4.5) + "," + (h - 9) + " " + tx + "," + h);
+    svg.appendChild(head);
+    var len = 0;
+    try { len = p.getTotalLength(); } catch (e) { len = h * 1.4; }
+    p.style.setProperty("--len", len);
+    // force a frame so the dash transition actually runs
+    void p.getBoundingClientRect();
+    svg.classList.add("on");
   }
 
-  function fillStage2(model) {
-    var c = stages[1].opts;
-    c.innerHTML = "";
-    model.conditions.forEach(function (cond) {
-      c.appendChild(makeOption(cond.name, null, function (btn) {
-        markPressed(c, btn);
-        pick[1] = cond;
-        clearFrom(2);
-        fillStage3(cond);
-      }));
-    });
-    setStageIdle(1, false);
-    setArrow(0, true);
+  function cell(val, tone, isTotal, max) {
+    var td = document.createElement("td");
+    if (isTotal) { td.className = "tot"; }
+    var wrap = document.createElement("div");
+    wrap.className = "cellbar" + (val === 0 ? " zero" : "") + (isTotal ? " istot" : "");
+    var b = document.createElement("b"); b.textContent = String(val);
+    var i = document.createElement("i");
+    i.style.height = Math.round((val / (max || 100)) * 38) + "px";
+    i.style.background = TONE[tone].bar;
+    wrap.appendChild(b); wrap.appendChild(i);
+    td.appendChild(wrap);
+    return td;
+  }
 
-    if (model.conditions.length === 1) {
-      var only = c.querySelector(".opt");
-      if (only) { only.click(); }
+  function renderMatrix() {
+    var key = cat.id + "|" + cond.id;
+    var mx = D.matrices[key];
+    elMatrix.innerHTML = "";
+    if (!mx) {
+      elMatrix.innerHTML = '<p class="loading">That combination is not in the data file.</p>';
+      elReading.textContent = "";
+      return;
     }
-  }
+    var t = document.createElement("table");
+    t.className = "matrix";
+    var cap = document.createElement("caption");
+    cap.textContent = "Counts out of 100 items per model, from the consensus of the five peer judges.";
+    t.appendChild(cap);
 
-  function fillStage1() {
-    var c = stages[0].opts;
-    c.innerHTML = "";
-    MODELS.forEach(function (m) {
-      c.appendChild(makeOption(m.name, m.lab, function (btn) {
-        markPressed(c, btn);
-        pick[0] = m;
-        clearFrom(1);
-        fillStage2(m);
-      }));
+    var thead = document.createElement("thead");
+    var r1 = document.createElement("tr");
+    var corner = document.createElement("th");
+    corner.className = "mdl"; corner.setAttribute("rowspan", "2"); corner.textContent = "Model";
+    r1.appendChild(corner);
+    mx.families.forEach(function (f) {
+      var th = document.createElement("th");
+      th.className = "fam";
+      th.setAttribute("colspan", String(f.keys.length + (f.total ? 1 : 0)));
+      th.textContent = f.name;
+      r1.appendChild(th);
     });
-    setStageIdle(0, false);
+    thead.appendChild(r1);
+
+    var r2 = document.createElement("tr");
+    mx.families.forEach(function (f) {
+      f.keys.forEach(function (k) {
+        var th = document.createElement("th");
+        th.className = "lab";
+        var s = document.createElement("span");
+        s.textContent = D.labels[k] || k;
+        s.style.background = TONE[f.tone].chip;
+        th.appendChild(s);
+        r2.appendChild(th);
+      });
+      if (f.total) {
+        var tt = document.createElement("th");
+        tt.className = "lab tot"; tt.textContent = "Total";
+        r2.appendChild(tt);
+      }
+    });
+    thead.appendChild(r2);
+    t.appendChild(thead);
+
+    var tb = document.createElement("tbody");
+    mx.rows.forEach(function (row) {
+      var tr = document.createElement("tr");
+      var md = document.createElement("td");
+      md.className = "mdl"; md.textContent = row.model;
+      tr.appendChild(md);
+      mx.families.forEach(function (f) {
+        var sum = 0;
+        f.keys.forEach(function (k) {
+          var v = row.v[k] || 0;
+          sum += v;
+          tr.appendChild(cell(v, f.tone, false));
+        });
+        if (f.total) { tr.appendChild(cell(sum, f.tone, true)); }
+      });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    elMatrix.appendChild(t);
+    elReading.textContent = mx.reading || "";
   }
 
-  function waitingNote(i, text) {
-    stages[i].opts.innerHTML = '<p class="waiting">' + text + "</p>";
+  function showExamples(c) {
+    elExamples.innerHTML = "";
+    var list = (c && c.examples && c.examples.length) ? c : null;
+    if (!list) {
+      // fall back to the first category that carries examples
+      for (var i = 0; i < D.categories.length; i++) {
+        if (D.categories[i].examples && D.categories[i].examples.length) { list = D.categories[i]; break; }
+      }
+    }
+    if (!list) { elExNote.textContent = ""; return; }
+    list.examples.slice(0, 3).forEach(function (txt) {
+      var li = document.createElement("li");
+      li.textContent = txt;
+      elExamples.appendChild(li);
+    });
+    elExNote.textContent = "Real items from the " + list.name.toLowerCase() +
+      " set. " + list.blurb;
   }
 
-  function resetFlow() {
-    clearFrom(0);
-    fillStage1();
-    waitingNote(1, "Pick a model first.");
-    waitingNote(2, "Then pick what was done.");
-    setStageIdle(1, true);
-    setStageIdle(2, true);
-    elQ.textContent = "";
-    elInsight.textContent = "";
-    elNote.textContent = "";
-    elLegend.innerHTML = "";
-    elChart.innerHTML = '<p class="loading">Pick a path above to see the measurement.</p>';
+  function pickCond(c, btn) {
+    cond = c;
+    press(elConds, btn);
+    drawWire(1, btn);
+    renderMatrix();
   }
 
-  elReset.addEventListener("click", resetFlow);
+  function pickCat(c, btn) {
+    cat = c;
+    press(elCats, btn);
+    drawWire(0, btn);
+    showExamples(c);
+    elConds.innerHTML = "";
+    D.conditions.forEach(function (cc) {
+      var b = pill(cc.name, function (bt) { pickCond(cc, bt); });
+      elConds.appendChild(b);
+    });
+    var want = cond ? cond.id : D.conditions[0].id;
+    var btns = elConds.querySelectorAll(".pill");
+    var idx = 0;
+    D.conditions.forEach(function (cc, i) { if (cc.id === want) { idx = i; } });
+    if (btns[idx]) { btns[idx].click(); }
+  }
 
-  /* ---------- load ---------- */
+  function redraw() {
+    var a = elCats.querySelector('.pill[aria-pressed="true"]');
+    var b = elConds.querySelector('.pill[aria-pressed="true"]');
+    if (a) { drawWire(0, a); }
+    if (b) { drawWire(1, b); }
+  }
+  window.addEventListener("resize", redraw);
 
   fetch("data.json")
-    .then(function (r) {
-      if (!r.ok) { throw new Error("HTTP " + r.status); }
-      return r.json();
-    })
+    .then(function (r) { if (!r.ok) { throw new Error("HTTP " + r.status); } return r.json(); })
     .then(function (data) {
-      (data.views || []).forEach(function (v) { VIEWS[v.id] = v; });
-      MODELS = (data.flow && data.flow.models) || [];
-      if (!MODELS.length) { throw new Error("no flow"); }
-
-      resetFlow();
-
-      // One orchestrated opening: walk the default path so the page lands on a result.
-      var first = MODELS[0];
-      var btns = stages[0].opts.querySelectorAll(".opt");
-      if (btns.length) {
-        btns[0].click();
-        var c2 = stages[1].opts.querySelectorAll(".opt");
-        if (c2.length && first.conditions.length > 1) { c2[0].click(); }
-      }
+      D = data;
+      if (!D.categories || !D.categories.length) { throw new Error("no categories"); }
+      elCats.innerHTML = "";
+      D.categories.forEach(function (c) {
+        elCats.appendChild(pill(c.name, function (bt) { pickCat(c, bt); }));
+      });
+      var first = elCats.querySelector(".pill");
+      if (first) { first.click(); }
+      setTimeout(redraw, 120);
     })
     .catch(function (err) {
-      stages[0].opts.innerHTML = '<p class="waiting">Measurements unavailable.</p>';
-      stages[1].opts.innerHTML = "";
-      stages[2].opts.innerHTML = "";
-      elChart.innerHTML = '<p class="loading">Could not load the measurements. The figures are in the ' +
+      elCats.innerHTML = '<span class="loading">Measurements unavailable.</span>';
+      elMatrix.innerHTML = '<p class="loading">Could not load the measurements. The figures are in the ' +
         '<a href="https://arxiv.org/abs/2608.06578">TRACE paper</a>.</p>';
-      elNote.textContent = "";
-      elInsight.textContent = "";
-      elQ.textContent = "";
+      elReading.textContent = "";
       if (window.console) { console.error("data.json:", err); }
     });
 })();
