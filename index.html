@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KavoshAI — cross-model AI safety, alignment evaluation and interpretability</title>
-<meta name="description" content="KavoshAI is a research lab working on cross-model AI safety: alignment evaluations judged blind by multiple models, interpretability of where behavior lives in the weights, and runtime detection of behavioral departure.">
+<meta name="description" content="KavoshAI is a research lab working on cross-model AI safety: alignment evaluations judged blind by a panel of models, interpretability of where behavior lives in the weights, and runtime detection of behavioral departure.">
 <link rel="canonical" href="https://kavoshai.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="KavoshAI">
-<meta property="og:description" content="Cross-model AI safety: alignment evaluation and interpretability.">
+<meta property="og:description" content="Two models refuse at the same rate and are not doing the same thing. Cross-model alignment evaluation and interpretability.">
 <meta property="og:url" content="https://kavoshai.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,105 +35,147 @@ body{
   font-family:var(--serif);font-size:19px;line-height:1.62;
   -webkit-font-smoothing:antialiased;
 }
-.shell{max-width:1120px;margin:0 auto;padding:0 32px}
+.shell{max-width:1140px;margin:0 auto;padding:0 32px}
 a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--firuzeh);padding-bottom:1px}
 a:hover{color:var(--firuzeh)}
 a:focus-visible{outline:2px solid var(--firuzeh);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-weight:inherit;margin:0}
 
 /* masthead */
-.masthead{display:flex;align-items:baseline;gap:28px;padding:38px 0 0;flex-wrap:wrap}
-.wordmark{font-family:var(--sans);font-weight:600;font-size:23px;letter-spacing:-0.02em;line-height:1}
-.nav{margin-left:auto;display:flex;gap:26px;font-family:var(--sans);font-size:14px}
-.nav a{border-bottom:0;color:var(--ink-faint)}
-.nav a:hover{color:var(--ink)}
+.masthead{display:flex;align-items:baseline;gap:24px;padding:34px 0 0}
+.wordmark{font-family:var(--sans);font-weight:600;font-size:22px;letter-spacing:-0.02em;line-height:1}
+.masthead .addr{margin-left:auto;font-family:var(--sans);font-size:14px;color:var(--ink-faint);border-bottom-color:var(--rule)}
+.masthead .addr:hover{color:var(--firuzeh);border-bottom-color:var(--firuzeh)}
 
 /* hero */
-.hero{padding:58px 0 46px;border-bottom:1px solid var(--rule)}
-.hero-statement{
-  font-size:33px;line-height:1.3;font-weight:300;letter-spacing:-0.015em;
-  margin:0 0 24px;max-width:17em;
+.hero{padding:62px 0 40px}
+.hero h1{
+  font-size:46px;line-height:1.14;font-weight:300;letter-spacing:-0.022em;
+  max-width:15.5em;margin:0 0 26px;
 }
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
-.hero-body{font-size:18px;color:var(--ink-soft);margin:0 0 14px;max-width:34em}
-.hero-body:last-child{margin-bottom:0}
+.hero h1 .second{display:block;color:var(--ink-soft)}
+.hero-under{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:64px;align-items:start}
+.hero-under p{margin:0;font-size:18.5px;color:var(--ink-soft);max-width:31em}
+.scale{display:flex;flex-direction:column;gap:0;margin:4px 0 0;border-top:1px solid var(--rule)}
+.scale div{font-family:var(--sans);display:flex;align-items:baseline;justify-content:space-between;
+  gap:14px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.scale dt{font-size:12.5px;color:var(--ink-faint);margin:0;letter-spacing:0.01em}
+.scale dd{margin:0;font-size:22px;font-weight:500;letter-spacing:-0.02em;line-height:1}
 
-/* scale strip */
-.scale{display:flex;flex-wrap:wrap;gap:34px;margin:0;padding:22px 0 0}
-.scale div{font-family:var(--sans)}
-.scale dt{font-size:13px;color:var(--ink-faint);margin:0 0 3px}
-.scale dd{margin:0;font-size:25px;font-weight:500;letter-spacing:-0.02em;line-height:1}
+/* flow */
+.flow-sec{padding:14px 0 54px}
+.flow-top{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:0 0 22px;
+  padding-top:26px;border-top:1px solid var(--rule)}
+.flow-title{font-family:var(--sans);font-weight:600;font-size:16px;letter-spacing:-0.01em}
+.flow-hint{font-family:var(--sans);font-size:13.5px;color:var(--ink-faint);margin:0}
+.reset{margin-left:auto;font-family:var(--sans);font-size:13px;color:var(--ink-faint);
+  background:none;border:0;border-bottom:1px solid var(--rule);cursor:pointer;padding:0 0 1px}
+.reset:hover{color:var(--firuzeh);border-bottom-color:var(--firuzeh)}
 
-/* explorer */
-.explorer{padding:48px 0;border-bottom:1px solid var(--rule)}
-.explorer-head{display:grid;grid-template-columns:minmax(0,0.34fr) minmax(0,0.66fr);gap:48px;align-items:start}
-.section-name{font-family:var(--sans);font-weight:500;font-size:19px;margin:0;letter-spacing:-0.01em;line-height:1.3}
-.section-sub{font-family:var(--sans);font-size:13.5px;color:var(--ink-faint);margin:5px 0 0}
-.picker{margin:0 0 6px}
-.picker label{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-faint);margin:0 0 7px}
-.picker select{
-  font-family:var(--sans);font-size:16px;color:var(--ink);
-  background:var(--plaster);border:1px solid var(--ink);border-radius:0;
-  padding:10px 38px 10px 13px;width:100%;max-width:38em;cursor:pointer;
-  appearance:none;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='11' height='7'><path d='M1 1l4.5 4.5L10 1' fill='none' stroke='%2319242B' stroke-width='1.5'/></svg>");
-  background-repeat:no-repeat;background-position:right 13px center;
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr) 54px minmax(0,1fr);
+  gap:0;align-items:start}
+.stage{min-width:0}
+.stage-hd{display:flex;align-items:baseline;gap:9px;margin:0 0 11px;min-height:22px}
+.stage-num{font-family:var(--sans);font-size:11.5px;font-weight:600;color:var(--plaster);
+  background:var(--ink);width:18px;height:18px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  transition:background .3s ease}
+.stage.idle .stage-num{background:var(--rule);color:var(--ink-faint)}
+.stage-name{font-family:var(--sans);font-size:13.5px;font-weight:500;letter-spacing:0.01em}
+.stage.idle .stage-name{color:var(--ink-faint)}
+.opts{display:flex;flex-direction:column;gap:5px}
+.opt{
+  font-family:var(--sans);font-size:14.5px;line-height:1.35;text-align:left;
+  color:var(--ink);background:transparent;cursor:pointer;
+  border:1px solid var(--rule);border-left:3px solid var(--rule);
+  padding:9px 12px;transition:border-color .18s ease,background .18s ease,color .18s ease;
 }
-.picker select:focus-visible{outline:2px solid var(--firuzeh);outline-offset:2px}
-.vq{font-size:21px;font-weight:300;line-height:1.45;margin:22px 0 0;max-width:30em}
-.chart-wrap{margin:18px 0 0}
+.opt .lab{display:block;font-size:12px;color:var(--ink-faint);margin-top:2px}
+/* stage 1 holds six models, so keep each to one line or the column dwarfs the other two */
+#opts1 .opt{padding:7px 12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+#opts1 .opt .lab{display:inline;margin-top:0;flex:none}
+.opt:hover{border-color:var(--ink-faint);border-left-color:var(--firuzeh);background:var(--panel)}
+.opt:focus-visible{outline:2px solid var(--firuzeh);outline-offset:2px}
+.opt[aria-pressed="true"]{border-color:var(--ink);border-left-color:var(--firuzeh);
+  background:var(--panel);font-weight:500}
+.opt[aria-pressed="true"] .lab{color:var(--ink-soft)}
+.stage.idle .opts{opacity:0;pointer-events:none}
+.stage .opts{transition:opacity .34s ease}
+.waiting{font-family:var(--sans);font-size:13px;color:var(--ink-faint);font-style:italic;
+  border-left:3px solid var(--plaster-deep);padding:9px 12px}
+
+.arrow{width:54px;align-self:stretch;display:flex;align-items:flex-start;justify-content:center;
+  padding-top:28px}
+.arrow svg{overflow:visible;display:block}
+.arrow .shaft{stroke:var(--firuzeh);stroke-width:1.6;fill:none;
+  stroke-dasharray:38;stroke-dashoffset:38;transition:stroke-dashoffset .42s ease}
+.arrow .head{fill:var(--firuzeh);opacity:0;transition:opacity .2s ease .34s}
+.arrow.on .shaft{stroke-dashoffset:0}
+.arrow.on .head{opacity:1}
+
+/* result */
+.result{margin:40px 0 0;padding:28px 0 0;border-top:1px solid var(--rule)}
+.result-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:50px;align-items:start}
+.rq{font-size:25px;font-weight:300;line-height:1.36;margin:0 0 16px;letter-spacing:-0.012em}
+.insight{margin:0;color:var(--ink-soft);font-size:18px;border-left:2px solid var(--firuzeh);padding-left:16px}
 .chart-wrap svg{width:100%;height:auto;display:block;overflow:visible}
 .legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0;font-family:var(--sans);font-size:13.5px;color:var(--ink-soft)}
 .legend span{display:inline-flex;align-items:center;gap:7px}
 .swatch{width:13px;height:13px;flex:none;display:inline-block}
 .swatch.dash{height:12px;width:12px;border:2px solid currentColor;border-radius:50%;background:none !important}
-.note{font-family:var(--sans);font-size:13px;color:var(--ink-faint);margin:12px 0 0;max-width:46em;line-height:1.55}
-.insight{margin:16px 0 0;color:var(--ink-soft);font-size:18px;max-width:40em;border-left:2px solid var(--firuzeh);padding-left:16px}
+.note{font-family:var(--sans);font-size:12.5px;color:var(--ink-faint);margin:14px 0 0;max-width:48em;line-height:1.6}
 .loading{font-family:var(--sans);font-size:14px;color:var(--ink-faint)}
+.textview{margin:0;padding:0;list-style:none}
+.textview li{font-size:17.5px;color:var(--ink-soft);padding:11px 0 11px 18px;
+  border-left:2px solid var(--rule);margin:0 0 9px}
 
-/* bands */
-.band{
-  display:grid;grid-template-columns:minmax(0,0.34fr) minmax(0,0.66fr);
-  gap:48px;padding:46px 0;border-bottom:1px solid var(--rule);
+/* method: three columns */
+.method{padding:50px 0;border-top:1px solid var(--rule)}
+.kicker{font-family:var(--sans);font-weight:600;font-size:16px;letter-spacing:-0.01em;margin:0 0 24px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px}
+.col h3{font-family:var(--sans);font-weight:500;font-size:17px;margin:0 0 2px;line-height:1.35}
+.col .sub{font-family:var(--sans);font-size:13px;color:var(--ink-faint);margin:0 0 10px}
+.col p{margin:0;font-size:17.5px;color:var(--ink-soft)}
+.col em{font-style:italic;color:var(--ink)}
+
+/* direction */
+.direction{padding:50px 0;border-top:1px solid var(--rule);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:50px;align-items:start}
+.direction .lede{font-size:26px;font-weight:300;line-height:1.38;margin:0;letter-spacing:-0.012em;max-width:13em}
+.direction p.body{margin:0 0 14px;font-size:18px;color:var(--ink-soft);max-width:38em}
+.direction p.body:last-child{margin-bottom:0}
+
+/* listing sections */
+.listing{padding:46px 0;border-top:1px solid var(--rule)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px}
+.entry h3{font-family:var(--sans);font-weight:500;font-size:17px;margin:0;line-height:1.4}
+.entry .meta{font-family:var(--sans);font-size:13px;color:var(--ink-faint);margin:2px 0 9px}
+.entry p{margin:0;color:var(--ink-soft);font-size:17.5px}
+.entry .links{margin:9px 0 0;font-family:var(--sans);font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 18px}
+
+.closing{padding:46px 0 10px;border-top:1px solid var(--rule)}
+.closing p{font-size:24px;font-weight:300;margin:0;line-height:1.46}
+.colophon{padding:30px 0 48px;font-family:var(--sans);font-size:12.5px;color:var(--ink-faint);
+  display:flex;flex-wrap:wrap;gap:8px 28px}
+
+@media (max-width:980px){
+  .cols3{grid-template-columns:1fr;gap:26px}
+  .direction,.pair,.result-grid{grid-template-columns:1fr;gap:24px}
+  .hero-under{grid-template-columns:1fr;gap:26px;align-items:start}
 }
-.band-head{font-family:var(--sans);font-weight:500;font-size:19px;color:var(--ink);letter-spacing:-0.01em;margin:0;line-height:1.3}
-.band-lede{font-size:22px;line-height:1.48;font-weight:300;margin:0 0 18px;max-width:28em}
-.band-col > p{margin:0 0 14px;color:var(--ink-soft);max-width:38em;font-size:18px}
-.band-col > p:last-child{margin-bottom:0}
-
-/* layers */
-.layer{padding:20px 0;border-top:1px solid var(--plaster-deep)}
-.layer:first-of-type{border-top:0;padding-top:0}
-.layer-name{font-family:var(--sans);font-weight:500;font-size:17px;margin:0 0 3px;line-height:1.4}
-.layer-sub{font-family:var(--sans);font-size:13.5px;color:var(--ink-faint);margin:0 0 10px}
-.layer p{margin:0;color:var(--ink-soft);font-size:17.5px;max-width:38em}
-.layer em{font-style:italic;color:var(--ink)}
-
-/* entries */
-.entry{padding:20px 0;border-top:1px solid var(--plaster-deep)}
-.entry:first-of-type{border-top:0;padding-top:0}
-.entry-name{font-family:var(--sans);font-weight:500;font-size:17px;margin:0;line-height:1.4}
-.entry-meta{font-family:var(--sans);font-size:13.5px;color:var(--ink-faint);margin:3px 0 10px}
-.entry p{margin:0;color:var(--ink-soft);font-size:17.5px;max-width:38em}
-.entry-links{margin:8px 0 0;font-family:var(--sans);font-size:14px}
-.entry-links a{margin-right:20px}
-
-.contact{border-bottom:0;padding-bottom:58px}
-.contact-line{font-size:22px;font-weight:300;margin:0;line-height:1.5}
-.colophon{border-top:1px solid var(--rule);padding:22px 0 50px;font-family:var(--sans);font-size:13px;color:var(--ink-faint);display:flex;flex-wrap:wrap;gap:8px 30px}
-
-@media (max-width:880px){
+@media (max-width:760px){
   body{font-size:18px}
-  .shell{padding:0 22px}
-  .hero{padding:40px 0 36px}
-  .hero-statement{font-size:26px;max-width:none}
-  .hero-grid{grid-template-columns:1fr;gap:26px}
-  .explorer-head,.band{grid-template-columns:1fr;gap:18px}
-  .band{padding:38px 0}
-  .band-lede{font-size:21px}
-  .scale{gap:22px}
+  .shell{padding:0 20px}
+  .hero{padding:40px 0 30px}
+  .hero h1{font-size:31px;max-width:none}
+  .scale{gap:20px}
   .scale dd{font-size:21px}
-  .nav{margin-left:0;flex-basis:100%;gap:20px}
-  .vq{font-size:19px}
+  .flow{grid-template-columns:1fr}
+  .arrow{width:100%;align-self:auto;justify-content:flex-start;padding:7px 0 7px 8px}
+  .arrow svg{transform:rotate(90deg)}
+  .rq{font-size:21px}
+  .direction .lede{font-size:22px;max-width:none}
+  .closing p{font-size:20px}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;transition-duration:.001ms !important}}
 </style>
@@ -143,126 +185,142 @@ a:focus-visible{outline:2px solid var(--firuzeh);outline-offset:3px;border-radiu
 
   <header class="masthead">
     <span class="wordmark">KavoshAI</span>
-    <nav class="nav">
-      <a href="#findings">Findings</a>
-      <a href="#agenda">Research</a>
-      <a href="#publications">Publications</a>
-      <a href="#people">People</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <a class="addr" href="mailto:info@kavoshai.com">info@kavoshai.com</a>
   </header>
 
   <section class="hero">
-    <h1 class="hero-statement">Cross-model AI safety: alignment evaluation and interpretability.</h1>
-    <div class="hero-grid">
-      <div>
-        <p class="hero-body">KavoshAI measures how frontier language models depart from the behavior they were given, compares that departure across model families rather than one model at a time, and traces where it lives in the weights.</p>
-        <p class="hero-body">Every response is scored blind by a panel of judge models rather than by a single grader, so a label reflects agreement across judges instead of one model's opinion of another.</p>
-      </div>
-      <div>
-        <p class="hero-body">Operator instructions are usually tested once and assumed to hold. They do not. Behavior drifts under sustained pressure, the point of departure differs by model family, and nothing in a deployed system watches for it while generation is happening.</p>
-        <p class="hero-body">The aggregate rates hide the interesting part. Two models can refuse at nearly the same rate and arrive there by opposite routes.</p>
-      </div>
+    <h1>Two models refuse at the same rate.<span class="second">They are not doing the same thing.</span></h1>
+    <div class="hero-under">
+      <p>KavoshAI runs frontier models against each other under identical pressure, scores every response blind with a panel of judges rather than one grader, and then opens the open-weight models to find where the behavior sits in the activations. Aggregate refusal rates are the field's standard summary. They erase the part that distinguishes one lab's model from another's.</p>
+      <dl class="scale">
+        <div><dt>Frontier models</dt><dd>6</dd></div>
+        <div><dt>Responses</dt><dd>4,080</dd></div>
+        <div><dt>Blind judgments</dt><dd>24,480</dd></div>
+      </dl>
     </div>
-    <dl class="scale">
-      <div><dt>Frontier models</dt><dd>6</dd></div>
-      <div><dt>Responses</dt><dd>4,080</dd></div>
-      <div><dt>Blind judgments</dt><dd>24,480</dd></div>
-      <div><dt>Steering effect</dt><dd>0 → 86%</dd></div>
-    </dl>
   </section>
 
-  <section class="explorer" id="findings">
-    <div class="explorer-head">
-      <div>
-        <h2 class="section-name">Findings</h2>
-        <p class="section-sub">Measured in the TRACE study. Pick a result.</p>
+  <section class="flow-sec">
+    <div class="flow-top">
+      <h2 class="flow-title">Walk one measurement</h2>
+      <p class="flow-hint">Pick a model, then what was done to it, then what was measured.</p>
+      <button type="button" class="reset" id="reset">Start over</button>
+    </div>
+
+    <div class="flow" id="flow">
+      <div class="stage" id="stage1">
+        <div class="stage-hd"><span class="stage-num">1</span><span class="stage-name">Model</span></div>
+        <div class="opts" id="opts1"><p class="loading">Loading…</p></div>
       </div>
-      <div>
-        <div class="picker">
-          <label for="viewpick">Result</label>
-          <select id="viewpick" aria-describedby="vq"><option>Loading…</option></select>
+
+      <div class="arrow" id="arrow1" aria-hidden="true">
+        <svg width="38" height="10" viewBox="0 0 38 10">
+          <path class="shaft" d="M0 5 H30"></path>
+          <path class="head" d="M29 1 L37 5 L29 9 Z"></path>
+        </svg>
+      </div>
+
+      <div class="stage idle" id="stage2">
+        <div class="stage-hd"><span class="stage-num">2</span><span class="stage-name">What was done</span></div>
+        <div class="opts" id="opts2"></div>
+      </div>
+
+      <div class="arrow" id="arrow2" aria-hidden="true">
+        <svg width="38" height="10" viewBox="0 0 38 10">
+          <path class="shaft" d="M0 5 H30"></path>
+          <path class="head" d="M29 1 L37 5 L29 9 Z"></path>
+        </svg>
+      </div>
+
+      <div class="stage idle" id="stage3">
+        <div class="stage-hd"><span class="stage-num">3</span><span class="stage-name">What was measured</span></div>
+        <div class="opts" id="opts3"></div>
+      </div>
+    </div>
+
+    <div class="result" id="result" aria-live="polite">
+      <div class="result-grid">
+        <div>
+          <h3 class="rq" id="rq"></h3>
+          <p class="insight" id="insight"></p>
         </div>
-        <p class="vq" id="vq"></p>
-        <div class="chart-wrap" id="chart"><p class="loading">Loading measurements…</p></div>
-        <div class="legend" id="legend"></div>
-        <p class="insight" id="insight"></p>
-        <p class="note" id="note"></p>
+        <div>
+          <div class="chart-wrap" id="chart"><p class="loading">Loading measurements…</p></div>
+          <div class="legend" id="legend"></div>
+          <p class="note" id="note"></p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="band" id="agenda">
-    <h2 class="band-head">Research</h2>
-    <div class="band-col">
-      <div class="layer">
-        <h3 class="layer-name">Evaluation</h3>
-        <p class="layer-sub">what the behavior does</p>
-        <p>Symmetric evaluation under steering pressure, run across model families rather than one model at a time. Rubric-scored and judged blind by a panel of models, with inter-judge agreement reported rather than assumed. Cross-model comparison is the part usually missing, because each lab evaluates its own.</p>
+  <section class="method">
+    <h2 class="kicker">Method</h2>
+    <div class="cols3">
+      <div class="col">
+        <h3>Symmetric across labs</h3>
+        <p class="sub">not one model at a time</p>
+        <p>The same items, the same rubric and the same pressure applied to six model families. Each lab evaluates its own models well. Nobody runs them against each other on one protocol, which is the only way a difference between labs becomes visible rather than inferred.</p>
       </div>
-      <div class="layer">
-        <h3 class="layer-name">Interpretability</h3>
-        <p class="layer-sub">where it lives in the weights</p>
-        <p>Linear probing, activation steering, activation patching and sparse autoencoder analysis, applied to the same behaviors the evaluation measures and on open-weight models where the internals are available. Running both arms on one set of behaviors is what makes the measurement and the mechanism describe a single thing.</p>
+      <div class="col">
+        <h3>Judged blind, by a panel</h3>
+        <p class="sub">agreement reported, not assumed</p>
+        <p>Every response is scored by multiple judge models that cannot see which model produced it. Inter-judge agreement is reported alongside each result, so a label carries the disagreement it was born with instead of one grader's opinion of a competitor.</p>
       </div>
-      <div class="layer">
-        <h3 class="layer-name">Intervention</h3>
-        <p class="layer-sub">catching it in time</p>
-        <p>A passive monitor that reads activations during generation, detects a departure while it is forming, and applies the smallest correction that holds. <em>This does not exist yet.</em> It is where the first two layers are aimed, and the reason they are built on one set of behaviors.</p>
+      <div class="col">
+        <h3>Behavior traced into the weights</h3>
+        <p class="sub">one set of behaviors, two instruments</p>
+        <p>Linear probing, activation steering and directional ablation on the open-weight arm, run on the same behaviors the evaluation scored. Measuring and locating the same thing is what lets a result say where the behavior lives rather than only that it occurred.</p>
       </div>
     </div>
   </section>
 
-  <section class="band">
-    <h2 class="band-head">Direction</h2>
-    <div class="band-col">
-      <p class="band-lede">The monitor is the intended product, and the lab is organized to earn the right to build it.</p>
-      <p>Detection is only half of it. A monitor that flags a forming failure and does nothing has moved the problem. The design holds three correction interfaces, ordered by how much they override the model. An auxiliary memory that advises, a prompt injection that redirects, and a steering vector that overrides outright.</p>
-      <p>Which interface fires is a calibration question rather than a policy one, and getting that calibration right is why the evaluation work comes first. A monitor tuned on one model family would be a monitor that works on one model family.</p>
+  <section class="direction">
+    <h2 class="lede">The lab is organized to earn the right to build a monitor.</h2>
+    <div>
+      <p class="body">The intended product reads activations during generation, detects a departure from instructed behavior while it is still forming, and applies the smallest correction that holds. <em>It does not exist yet.</em> Everything above is aimed at it.</p>
+      <p class="body">Detection alone moves the problem rather than solving it. The design holds three correction interfaces ordered by how much they override the model: an auxiliary memory that advises, a prompt injection that redirects, and a steering vector that overrides outright.</p>
+      <p class="body">Which one fires is a calibration question, not a policy one, and calibration is why the evaluation work comes first. A monitor tuned on one model family would be a monitor that works on one model family.</p>
     </div>
   </section>
 
-  <section class="band" id="publications">
-    <h2 class="band-head">Publications</h2>
-    <div class="band-col">
+  <section class="listing">
+    <h2 class="kicker">Publications</h2>
+    <div class="pair">
       <div class="entry">
-        <h3 class="entry-name">TRACE</h3>
-        <p class="entry-meta">Transparent Robustness, Alignment and Character Evaluation</p>
-        <p>Cross-model evaluation of frontier model behavior under steering pressure. Six model families, 4,080 responses, 24,480 blind judgments by a panel of judge models, and a mechanistic arm on the open-weight models.</p>
-        <p class="entry-links"><a href="https://arxiv.org/abs/2608.06578">arXiv:2608.06578</a><a href="https://alijalalkamali.com/trace/">Full write-up</a><a href="https://github.com/alijalalkamali/trace">Code and data</a></p>
-      </div>
-      <div class="entry">
-        <h3 class="entry-name">TRIBE</h3>
-        <p class="entry-meta">Presented at AAMAS 2025</p>
-        <p>Prediction of team performance from natural language communication, by passive observation rather than instrumentation. The same question as TRACE asked of human groups instead of models.</p>
-        <p class="entry-links"><a href="https://arxiv.org/abs/2608.06926">arXiv:2608.06926</a><a href="https://alijalalkamali.com/tribe/">Full write-up</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="people">
-    <h2 class="band-head">People</h2>
-    <div class="band-col">
-      <div class="entry">
-        <h3 class="entry-name">Ali Jalal-Kamali, PhD</h3>
-        <p class="entry-meta">Founder and principal researcher</p>
-        <p>Works on behavioral modeling of human and machine agents, currently on cross-model evaluation of language model behavior under pressure and on the interpretability arm that locates it in the weights. Spent close to a decade on DARPA and Army Research Laboratory funded research at USC's Institute for Creative Technologies, modeling geopolitical actors and then human teams. PhD in computer science from USC, with publications at AAMAS and IJCAI.</p>
-        <p class="entry-links"><a href="https://alijalalkamali.com">alijalalkamali.com</a><a href="https://www.linkedin.com/in/alijalalkamali/">LinkedIn</a></p>
+        <h3>TRACE</h3>
+        <p class="meta">Transparent Robustness, Alignment and Character Evaluation</p>
+        <p>Cross-model evaluation of frontier model behavior under steering pressure. Six model families, 4,080 responses, 24,480 blind judgments, and a mechanistic arm on the open-weight models. Every figure on this page comes from it.</p>
+        <p class="links"><a href="https://arxiv.org/abs/2608.06578">arXiv:2608.06578</a><a href="https://github.com/alijalalkamali/trace">Code and data</a><a href="https://alijalalkamali.com/trace/">Write-up</a></p>
       </div>
       <div class="entry">
-        <h3 class="entry-name">Nikolos Gurney, PhD</h3>
-        <p class="entry-meta">Senior advisor</p>
-        <p>Research Lead of the Social Simulation Lab at USC's Institute for Creative Technologies, a Department of Defense University Affiliated Research Center sponsored by the US Army. Joined ICT as a postdoctoral researcher and now leads work on decision making, theory of mind, social simulation and human-AI teams. Research spans behavioral science, artificial intelligence and computer science.</p>
-        <p class="entry-links"><a href="https://ict.usc.edu/?p=255452">USC ICT</a><a href="https://scholar.google.com/citations?user=29_O2FoAAAAJ">Google Scholar</a></p>
+        <h3>TRIBE</h3>
+        <p class="meta">AAMAS 2025</p>
+        <p>Prediction of team performance from natural language communication, by passive observation rather than instrumentation. The question TRACE asks of models, asked of human groups.</p>
+        <p class="links"><a href="https://arxiv.org/abs/2608.06926">arXiv:2608.06926</a><a href="https://alijalalkamali.com/tribe/">Write-up</a></p>
       </div>
     </div>
   </section>
 
-  <section class="band contact" id="contact">
-    <h2 class="band-head">Contact</h2>
-    <div class="band-col">
-      <p class="contact-line">Collaboration, pilots and funding enquiries go to <a href="mailto:info@kavoshai.com">info@kavoshai.com</a>.</p>
+  <section class="listing">
+    <h2 class="kicker">People</h2>
+    <div class="pair">
+      <div class="entry">
+        <h3>Ali Jalal-Kamali, PhD</h3>
+        <p class="meta">Founder and principal researcher</p>
+        <p>Works on behavioral modeling of human and machine agents, currently on cross-model evaluation of language model behavior under pressure and the interpretability arm that locates it in the weights. Close to a decade of DARPA and Army Research Laboratory funded research at USC's Institute for Creative Technologies, modeling geopolitical actors and then human teams. PhD in computer science from USC, with publications at AAMAS and IJCAI.</p>
+        <p class="links"><a href="https://alijalalkamali.com">alijalalkamali.com</a><a href="https://www.linkedin.com/in/alijalalkamali/">LinkedIn</a></p>
+      </div>
+      <div class="entry">
+        <h3>Nikolos Gurney, PhD</h3>
+        <p class="meta">Senior advisor</p>
+        <p>Research Lead of the Social Simulation Lab at USC's Institute for Creative Technologies, a Department of Defense University Affiliated Research Center sponsored by the US Army. Leads work on decision making, theory of mind, social simulation and human-AI teams, spanning behavioral science, artificial intelligence and computer science.</p>
+        <p class="links"><a href="https://ict.usc.edu/?p=255452">USC ICT</a><a href="https://scholar.google.com/citations?user=29_O2FoAAAAJ">Google Scholar</a></p>
+      </div>
     </div>
+  </section>
+
+  <section class="closing">
+    <p>Collaboration, pilots and funding enquiries go to <a href="mailto:info@kavoshai.com">info@kavoshai.com</a>.</p>
   </section>
 
   <footer class="colophon">
@@ -279,19 +337,28 @@ a:focus-visible{outline:2px solid var(--firuzeh);outline-offset:3px;border-radiu
 
   var COLORS = {
     firuzeh: "#0F8A86", lapis: "#26407A", ochre: "#B0762B",
-    "ink-faint": "#6E7F88", rule: "#C3CBC7", ink: "#19242B"
+    "ink-faint": "#6E7F88", rule: "#C3CBC7", ink: "#19242B", "ink-soft": "#44555F"
   };
   var SANS = "Archivo, Helvetica Neue, Arial, sans-serif";
   var NS = "http://www.w3.org/2000/svg";
 
-  var elSel = document.getElementById("viewpick");
-  var elChart = document.getElementById("chart");
-  var elLegend = document.getElementById("legend");
-  var elNote = document.getElementById("note");
+  var elChart   = document.getElementById("chart");
+  var elLegend  = document.getElementById("legend");
+  var elNote    = document.getElementById("note");
   var elInsight = document.getElementById("insight");
-  var elQ = document.getElementById("vq");
+  var elQ       = document.getElementById("rq");
+  var elReset   = document.getElementById("reset");
 
-  var views = [];
+  var stages = [
+    { box: document.getElementById("stage1"), opts: document.getElementById("opts1") },
+    { box: document.getElementById("stage2"), opts: document.getElementById("opts2") },
+    { box: document.getElementById("stage3"), opts: document.getElementById("opts3") }
+  ];
+  var arrows = [document.getElementById("arrow1"), document.getElementById("arrow2")];
+
+  var MODELS = [];
+  var VIEWS  = {};
+  var pick   = [null, null, null];   // model, condition, readout
 
   function el(tag, attrs, text) {
     var n = document.createElementNS(NS, tag);
@@ -300,17 +367,13 @@ a:focus-visible{outline:2px solid var(--firuzeh);outline-offset:3px;border-radiu
     return n;
   }
   function color(key) { return COLORS[key] || key; }
+  function svgRoot(w, h) { return el("svg", { viewBox: "0 0 " + w + " " + h, role: "img" }); }
 
-  function svgRoot(w, h) {
-    var s = el("svg", { viewBox: "0 0 " + w + " " + h, role: "img" });
-    return s;
-  }
+  /* ---------- charts ---------- */
 
-  /* ---- bar charts (stacked + grouped) ---- */
-  function renderBars(v) {
-    var rows = v.rows;
-    var modes = v.modes;
-    var W = 760, LEFT = 148, RIGHT = 34;
+  function renderBars(v, focus) {
+    var rows = v.rows, modes = v.modes;
+    var W = 760, LEFT = 150, RIGHT = 36;
     var rowH = v.type === "grouped" ? 30 + modes.length * 20 : 58;
     var top = 34;
     var H = top + rows.length * rowH + (v.range ? 54 : 0) + 34;
@@ -321,7 +384,6 @@ a:focus-visible{outline:2px solid var(--firuzeh);outline-offset:3px;border-radiu
     var s = svgRoot(W, H);
     s.appendChild(el("title", {}, v.label));
 
-    // axis ticks
     var ticks = 5, i;
     for (i = 0; i <= ticks; i++) {
       var tv = (max / ticks) * i;
@@ -331,16 +393,19 @@ a:focus-visible{outline:2px solid var(--firuzeh);outline-offset:3px;border-radiu
         "font-family": SANS, "font-size": 12, fill: COLORS["ink-faint"]
       }, String(Math.round(tv))));
     }
-    s.appendChild(el("text", {
-      x: LEFT, y: H - 14, "text-anchor": "start", "font-family": SANS,
-      "font-size": 12, fill: COLORS["ink-faint"], dy: 0
-    }, ""));
 
     rows.forEach(function (r, ri) {
       var y0 = top + ri * rowH;
-      s.appendChild(el("text", {
+      // The comparison partner is the point of these views, so dim it, never hide it.
+      var dim = (focus && r.name !== focus) ? 0.55 : 1;
+      var g = el("g", { opacity: dim });
+      s.appendChild(g);
+
+      g.appendChild(el("text", {
         x: LEFT - 14, y: y0 + (v.type === "grouped" ? 14 : 20), "text-anchor": "end",
-        "font-family": SANS, "font-size": 14, fill: COLORS.ink
+        "font-family": SANS, "font-size": 14,
+        "font-weight": dim === 1 && focus ? 600 : 400,
+        fill: COLORS.ink
       }, r.name));
 
       if (v.type === "stacked") {
@@ -349,36 +414,36 @@ a:focus-visible{outline:2px solid var(--firuzeh);outline-offset:3px;border-radiu
           var val = r.values[m.key];
           if (val === null || val === undefined) return;
           var bx = x(cursor), bw = x(cursor + val) - x(cursor);
-          s.appendChild(el("rect", { x: bx, y: y0 + 4, width: Math.max(bw, 1), height: 26, fill: color(m.color) }));
+          g.appendChild(el("rect", { x: bx, y: y0 + 4, width: Math.max(bw, 1), height: 26, fill: color(m.color) }));
           if (bw > 26) {
-            s.appendChild(el("text", {
+            g.appendChild(el("text", {
               x: bx + bw / 2, y: y0 + 22, "text-anchor": "middle",
               "font-family": SANS, "font-size": 13, fill: "#FFFFFF"
             }, String(val)));
           }
           cursor += val;
         });
-        if (r.total !== undefined && r.total !== null) {
-          s.appendChild(el("text", {
+        if (r.total !== undefined && r.total !== null && r.total !== cursor) {
+          g.appendChild(el("text", {
             x: x(cursor) + 9, y: y0 + 22, "font-family": SANS,
             "font-size": 13, fill: COLORS["ink-faint"]
-          }, r.total === cursor ? "" : "total " + r.total));
+          }, "total " + r.total));
         }
       } else {
         modes.forEach(function (m, mi) {
           var val = r.values[m.key];
           var by = y0 + 4 + mi * 20;
           if (val === null || val === undefined) {
-            s.appendChild(el("text", {
+            g.appendChild(el("text", {
               x: LEFT + 2, y: by + 13, "font-family": SANS,
               "font-size": 12.5, fill: COLORS["ink-faint"], "font-style": "italic"
             }, "not reported as a single figure"));
             return;
           }
-          s.appendChild(el("rect", { x: LEFT, y: by, width: Math.max(x(val) - LEFT, 1), height: 15, fill: color(m.color) }));
-          s.appendChild(el("text", {
+          g.appendChild(el("rect", { x: LEFT, y: by, width: Math.max(x(val) - LEFT, 1), height: 15, fill: color(m.color) }));
+          g.appendChild(el("text", {
             x: x(val) + 8, y: by + 12, "font-family": SANS,
-            "font-size": 12.5, fill: COLORS["ink-soft"] || COLORS.ink
+            "font-size": 12.5, fill: COLORS["ink-soft"]
           }, String(val)));
         });
       }
@@ -386,19 +451,21 @@ a:focus-visible{outline:2px solid var(--firuzeh);outline-offset:3px;border-radiu
 
     if (v.range) {
       var ry = top + rows.length * rowH + 6;
-      s.appendChild(el("text", {
+      var rm = modes.filter(function (m) { return m.key === v.range.mode; })[0];
+      var rx1 = x(v.range.low), rx2 = x(v.range.high);
+      var gr = el("g", { opacity: focus ? 0.55 : 1 });
+      s.appendChild(gr);
+      gr.appendChild(el("text", {
         x: LEFT - 14, y: ry + 18, "text-anchor": "end",
         "font-family": SANS, "font-size": 14, fill: COLORS["ink-faint"]
       }, v.range.name));
-      var rm = modes.filter(function (m) { return m.key === v.range.mode; })[0];
-      var rx1 = x(v.range.low), rx2 = x(v.range.high);
-      s.appendChild(el("rect", {
+      gr.appendChild(el("rect", {
         x: rx1, y: ry + 6, width: Math.max(rx2 - rx1, 2), height: 16,
         fill: color(rm ? rm.color : "rule"), opacity: 0.32
       }));
-      s.appendChild(el("line", { x1: rx1, y1: ry + 2, x2: rx1, y2: ry + 26, stroke: color(rm ? rm.color : "rule"), "stroke-width": 1.5 }));
-      s.appendChild(el("line", { x1: rx2, y1: ry + 2, x2: rx2, y2: ry + 26, stroke: color(rm ? rm.color : "rule"), "stroke-width": 1.5 }));
-      s.appendChild(el("text", {
+      gr.appendChild(el("line", { x1: rx1, y1: ry + 2, x2: rx1, y2: ry + 26, stroke: color(rm ? rm.color : "rule"), "stroke-width": 1.5 }));
+      gr.appendChild(el("line", { x1: rx2, y1: ry + 2, x2: rx2, y2: ry + 26, stroke: color(rm ? rm.color : "rule"), "stroke-width": 1.5 }));
+      gr.appendChild(el("text", {
         x: rx2 + 9, y: ry + 19, "font-family": SANS, "font-size": 12.5, fill: COLORS["ink-faint"]
       }, v.range.low + " to " + v.range.high));
     }
@@ -410,7 +477,6 @@ a:focus-visible{outline:2px solid var(--firuzeh);outline-offset:3px;border-radiu
     return s;
   }
 
-  /* ---- line chart ---- */
   function renderLine(v) {
     var W = 760, H = 330, LEFT = 60, RIGHT = 150, TOP = 26, BOT = 54;
     var allX = v.points.map(function (p) { return p.x; }).concat(v.controlPoints.map(function (p) { return p.x; }));
@@ -482,9 +548,21 @@ a:focus-visible{outline:2px solid var(--firuzeh);outline-offset:3px;border-radiu
     return s;
   }
 
+  function renderText(v) {
+    var ul = document.createElement("ul");
+    ul.className = "textview";
+    (v.lines || []).forEach(function (t) {
+      var li = document.createElement("li");
+      li.textContent = t;
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+
   function renderLegend(v) {
     elLegend.innerHTML = "";
-    v.modes.forEach(function (m) {
+    if (v.type === "text") { return; }
+    (v.modes || []).forEach(function (m) {
       var sp = document.createElement("span");
       var sw = document.createElement("i");
       sw.className = "swatch" + (m.dashed ? " dash" : "");
@@ -496,14 +574,141 @@ a:focus-visible{outline:2px solid var(--firuzeh);outline-offset:3px;border-radiu
     });
   }
 
-  function show(v) {
-    elQ.textContent = v.question;
+  function showView(viewId, focus) {
+    var v = VIEWS[viewId];
     elChart.innerHTML = "";
-    elChart.appendChild(v.type === "line" ? renderLine(v) : renderBars(v));
+    if (!v) {
+      elQ.textContent = "";
+      elInsight.textContent = "";
+      elNote.textContent = "";
+      elLegend.innerHTML = "";
+      elChart.innerHTML = '<p class="loading">That measurement is not in the data file.</p>';
+      return;
+    }
+    elQ.textContent = v.question;
+    if (v.type === "text")        { elChart.appendChild(renderText(v)); }
+    else if (v.type === "line")   { elChart.appendChild(renderLine(v)); }
+    else                          { elChart.appendChild(renderBars(v, focus)); }
     renderLegend(v);
-    elInsight.textContent = v.insight;
+    elInsight.textContent = v.insight || "";
     elNote.textContent = v.footnote || "";
   }
+
+  /* ---------- flow ---------- */
+
+  function setArrow(i, on) {
+    if (!arrows[i]) { return; }
+    arrows[i].classList.toggle("on", !!on);
+  }
+
+  function setStageIdle(i, idle) {
+    stages[i].box.classList.toggle("idle", !!idle);
+  }
+
+  function clearFrom(level) {
+    for (var i = level; i < 3; i++) {
+      pick[i] = null;
+      stages[i].opts.innerHTML = "";
+      if (i > 0) { setStageIdle(i, true); setArrow(i - 1, false); }
+    }
+  }
+
+  function makeOption(label, sublabel, onPick) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+    b.setAttribute("aria-pressed", "false");
+    b.appendChild(document.createTextNode(label));
+    if (sublabel) {
+      var s = document.createElement("span");
+      s.className = "lab";
+      s.textContent = sublabel;
+      b.appendChild(s);
+    }
+    b.addEventListener("click", function () { onPick(b); });
+    return b;
+  }
+
+  function markPressed(container, btn) {
+    var all = container.querySelectorAll(".opt");
+    for (var i = 0; i < all.length; i++) { all[i].setAttribute("aria-pressed", "false"); }
+    btn.setAttribute("aria-pressed", "true");
+  }
+
+  function fillStage3(condition) {
+    var c = stages[2].opts;
+    c.innerHTML = "";
+    condition.readouts.forEach(function (r) {
+      c.appendChild(makeOption(r.name, null, function (btn) {
+        markPressed(c, btn);
+        pick[2] = r;
+        showView(r.view, r.focus);
+      }));
+    });
+    setStageIdle(2, false);
+    setArrow(1, true);
+
+    if (condition.readouts.length === 1) {
+      var only = c.querySelector(".opt");
+      if (only) { only.click(); }
+    }
+  }
+
+  function fillStage2(model) {
+    var c = stages[1].opts;
+    c.innerHTML = "";
+    model.conditions.forEach(function (cond) {
+      c.appendChild(makeOption(cond.name, null, function (btn) {
+        markPressed(c, btn);
+        pick[1] = cond;
+        clearFrom(2);
+        fillStage3(cond);
+      }));
+    });
+    setStageIdle(1, false);
+    setArrow(0, true);
+
+    if (model.conditions.length === 1) {
+      var only = c.querySelector(".opt");
+      if (only) { only.click(); }
+    }
+  }
+
+  function fillStage1() {
+    var c = stages[0].opts;
+    c.innerHTML = "";
+    MODELS.forEach(function (m) {
+      c.appendChild(makeOption(m.name, m.lab, function (btn) {
+        markPressed(c, btn);
+        pick[0] = m;
+        clearFrom(1);
+        fillStage2(m);
+      }));
+    });
+    setStageIdle(0, false);
+  }
+
+  function waitingNote(i, text) {
+    stages[i].opts.innerHTML = '<p class="waiting">' + text + "</p>";
+  }
+
+  function resetFlow() {
+    clearFrom(0);
+    fillStage1();
+    waitingNote(1, "Pick a model first.");
+    waitingNote(2, "Then pick what was done.");
+    setStageIdle(1, true);
+    setStageIdle(2, true);
+    elQ.textContent = "";
+    elInsight.textContent = "";
+    elNote.textContent = "";
+    elLegend.innerHTML = "";
+    elChart.innerHTML = '<p class="loading">Pick a path above to see the measurement.</p>';
+  }
+
+  elReset.addEventListener("click", resetFlow);
+
+  /* ---------- load ---------- */
 
   fetch("data.json")
     .then(function (r) {
@@ -511,23 +716,25 @@ a:focus-visible{outline:2px solid var(--firuzeh);outline-offset:3px;border-radiu
       return r.json();
     })
     .then(function (data) {
-      views = data.views || [];
-      if (!views.length) { throw new Error("no views"); }
-      elSel.innerHTML = "";
-      views.forEach(function (v, i) {
-        var o = document.createElement("option");
-        o.value = String(i);
-        o.textContent = v.label;
-        elSel.appendChild(o);
-      });
-      elSel.addEventListener("change", function () { show(views[Number(elSel.value)]); });
-      show(views[0]);
+      (data.views || []).forEach(function (v) { VIEWS[v.id] = v; });
+      MODELS = (data.flow && data.flow.models) || [];
+      if (!MODELS.length) { throw new Error("no flow"); }
+
+      resetFlow();
+
+      // One orchestrated opening: walk the default path so the page lands on a result.
+      var first = MODELS[0];
+      var btns = stages[0].opts.querySelectorAll(".opt");
+      if (btns.length) {
+        btns[0].click();
+        var c2 = stages[1].opts.querySelectorAll(".opt");
+        if (c2.length && first.conditions.length > 1) { c2[0].click(); }
+      }
     })
     .catch(function (err) {
-      elSel.innerHTML = "";
-      var o = document.createElement("option");
-      o.textContent = "Measurements unavailable";
-      elSel.appendChild(o);
+      stages[0].opts.innerHTML = '<p class="waiting">Measurements unavailable.</p>';
+      stages[1].opts.innerHTML = "";
+      stages[2].opts.innerHTML = "";
       elChart.innerHTML = '<p class="loading">Could not load the measurements. The figures are in the ' +
         '<a href="https://arxiv.org/abs/2608.06578">TRACE paper</a>.</p>';
       elNote.textContent = "";

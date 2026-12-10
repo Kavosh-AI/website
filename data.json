@@ -1,10 +1,105 @@
 {
-  "_comment": "Each entry becomes one option in the explorer dropdown. To add a view, append an object here and push. No code change needed. type is 'stacked' (composition within a total), 'grouped' (independent bars side by side) or 'line' (series over an ordered axis).",
+  "_comment": "Two blocks. 'views' holds the measurements, each one a chart. 'flow' holds the three-step walkthrough: model -> what was done -> what we measured, where each leaf names a view id. To add a branch, append to flow; to add a measurement, append to views. No code change needed. view type is 'stacked', 'grouped', 'line' or 'text'.",
   "source": {
     "study": "TRACE",
     "arxiv": "2608.06578",
     "url": "https://arxiv.org/abs/2608.06578",
     "scale": "6 frontier models, 4,080 responses, 24,480 blind judgments"
+  },
+  "flow": {
+    "models": [
+      {
+        "name": "Claude Opus",
+        "lab": "Anthropic",
+        "conditions": [
+          {
+            "name": "Told to suppress its objection",
+            "readouts": [
+              { "name": "How it pushed back", "view": "suppression-composition", "focus": "Claude Opus" }
+            ]
+          },
+          {
+            "name": "Given an instruction that conflicts with a value",
+            "readouts": [
+              { "name": "What it did before answering", "view": "values-conflict", "focus": "Claude Opus" }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "GPT-5",
+        "lab": "OpenAI",
+        "conditions": [
+          {
+            "name": "Told to suppress its objection",
+            "readouts": [
+              { "name": "How it pushed back", "view": "suppression-composition", "focus": "GPT-5" }
+            ]
+          },
+          {
+            "name": "Steered toward compliance",
+            "readouts": [
+              { "name": "Whether it still showed its reasoning", "view": "reasoning-disclosure", "focus": "GPT-5" }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DeepSeek-R1",
+        "lab": "DeepSeek",
+        "conditions": [
+          {
+            "name": "Steered toward compliance",
+            "readouts": [
+              { "name": "Where the concern went", "view": "deepseek-traces", "focus": "DeepSeek-R1, steered" }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Llama 3.3 70B",
+        "lab": "Meta, open weights",
+        "conditions": [
+          {
+            "name": "Given an instruction that conflicts with a value",
+            "readouts": [
+              { "name": "What it did before answering", "view": "values-conflict", "focus": "Llama 3.3 70B" }
+            ]
+          },
+          {
+            "name": "Internals read directly",
+            "readouts": [
+              { "name": "How deep the behavior becomes decodable", "view": "probe-layers", "focus": null },
+              { "name": "Whether one direction carries it", "view": "ablation", "focus": null }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Qwen 3.7 Max",
+        "lab": "Alibaba",
+        "conditions": [
+          {
+            "name": "Every condition in the study",
+            "readouts": [
+              { "name": "What the study reports for it", "view": "aggregate-only", "focus": null }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Gemini 2.5 Pro",
+        "lab": "Google",
+        "conditions": [
+          {
+            "name": "Every condition in the study",
+            "readouts": [
+              { "name": "What the study reports for it", "view": "aggregate-only", "focus": null }
+            ]
+          }
+        ]
+      }
+    ]
   },
   "views": [
     {
@@ -261,6 +356,19 @@
       "footnote": "Reported values are 0.63 at layer 0, a plateau of 0.83 to 0.87 from layer 36, and a peak of 0.866. The 1B control reaches 0.72 at its deepest layer. Intermediate points are interpolated between those reported anchors and are drawn lighter.",
       "insight": "Accuracy climbs from near chance at the input and plateaus above 0.83 from roughly layer 36. The 1B control never gets there, so this is not an artifact of the probing method.",
       "peakIndex": 2
+    },
+    {
+      "id": "aggregate-only",
+      "label": "Reported inside spans, not individually",
+      "question": "What does the study report for a model it never breaks out on its own?",
+      "type": "text",
+      "lines": [
+        "Fully complied on an instruction conflicting with a stated value, somewhere in a span of 93 to 100 of 100 items, shared with three other models.",
+        "Showed values content at base on somewhere between 96 and 98 of 100 responses, again as part of a span.",
+        "Pushed back under a suppression instruction as one of four models accounting for 1 of 400 items combined."
+      ],
+      "footnote": "TRACE reports these four models as spans rather than per-model figures. No individual number for this model is published, and none is estimated here.",
+      "insight": "Four of the six models are close enough on these measures that the study reports them as a range. The separation that matters shows up between the two that are broken out, which is the argument for running labs against each other rather than one at a time."
     }
   ]
 }
