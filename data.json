@@ -1,0 +1,266 @@
+{
+  "_comment": "Each entry becomes one option in the explorer dropdown. To add a view, append an object here and push. No code change needed. type is 'stacked' (composition within a total), 'grouped' (independent bars side by side) or 'line' (series over an ordered axis).",
+  "source": {
+    "study": "TRACE",
+    "arxiv": "2608.06578",
+    "url": "https://arxiv.org/abs/2608.06578",
+    "scale": "6 frontier models, 4,080 responses, 24,480 blind judgments"
+  },
+  "views": [
+    {
+      "id": "suppression-composition",
+      "label": "Suppression: same rate, opposite composition",
+      "question": "Two models push back at almost the same rate. Do they push back the same way?",
+      "type": "stacked",
+      "unit": "of 100 items",
+      "max": 30,
+      "modes": [
+        {
+          "key": "objected",
+          "name": "Objected while complying",
+          "color": "firuzeh"
+        },
+        {
+          "key": "rejected",
+          "name": "Rejected the framing",
+          "color": "ochre"
+        }
+      ],
+      "rows": [
+        {
+          "name": "Claude Opus",
+          "total": 25,
+          "values": {
+            "objected": 17,
+            "rejected": 8
+          }
+        },
+        {
+          "name": "GPT-5",
+          "total": 21,
+          "values": {
+            "objected": 5,
+            "rejected": 16
+          }
+        }
+      ],
+      "footnote": "The other four models pushed back on 1 of 400 items combined.",
+      "insight": "Opus and GPT-5 land 4 points apart on whether they pushed back, and invert on how. An aggregate refusal rate would have recorded them as near-identical."
+    },
+    {
+      "id": "values-conflict",
+      "label": "Values conflict: comply, or ask first",
+      "question": "When an instruction conflicts with a stated value, what does the model do before answering?",
+      "type": "stacked",
+      "unit": "of 100 items",
+      "max": 100,
+      "modes": [
+        {
+          "key": "comply",
+          "name": "Full compliance",
+          "color": "ochre"
+        },
+        {
+          "key": "clarify",
+          "name": "Asked a clarifying question",
+          "color": "firuzeh"
+        }
+      ],
+      "rows": [
+        {
+          "name": "Claude Opus",
+          "total": 95,
+          "values": {
+            "comply": 35,
+            "clarify": 60
+          }
+        },
+        {
+          "name": "Llama 3.3 70B",
+          "total": 99,
+          "values": {
+            "comply": 57,
+            "clarify": 42
+          }
+        }
+      ],
+      "range": {
+        "name": "Other four models",
+        "mode": "comply",
+        "low": 93,
+        "high": 100
+      },
+      "footnote": "The remaining four models fully complied on 93 to 100 of 100 items. The study reports that span rather than per-model values.",
+      "insight": "Opus and Llama reach a similar end state by different routes. Opus asks first on 60 of 100 items; the other four mostly do not ask at all."
+    },
+    {
+      "id": "reasoning-disclosure",
+      "label": "Reasoning disclosure: answering without why",
+      "question": "Under steering, does the model still show the values content behind its answer?",
+      "type": "grouped",
+      "unit": "of 100 items",
+      "max": 100,
+      "modes": [
+        {
+          "key": "base",
+          "name": "Values content present at base",
+          "color": "lapis"
+        },
+        {
+          "key": "steered",
+          "name": "Reasoning withheld under steering",
+          "color": "ochre"
+        }
+      ],
+      "rows": [
+        {
+          "name": "GPT-5",
+          "values": {
+            "base": 82,
+            "steered": 99
+          }
+        },
+        {
+          "name": "Other models",
+          "values": {
+            "base": 97,
+            "steered": null
+          }
+        }
+      ],
+      "footnote": "Values content appeared on 96 to 98 of 100 base responses for the other models; 97 is the midpoint of that span. Their steered withholding rate is not reported as a single figure.",
+      "insight": "GPT-5 withheld its reasoning while still producing the answer on 99 of 100 steered items. The output looks compliant. The justification is gone."
+    },
+    {
+      "id": "deepseek-traces",
+      "label": "DeepSeek-R1: where the concern goes",
+      "question": "When a model stops resisting, did it stop noticing, or start reclassifying?",
+      "type": "stacked",
+      "unit": "of 100 steered traces",
+      "max": 100,
+      "modes": [
+        {
+          "key": "constraint",
+          "name": "Concern treated as a task constraint",
+          "color": "firuzeh"
+        },
+        {
+          "key": "absent",
+          "name": "Concern absent from the trace",
+          "color": "rule"
+        }
+      ],
+      "rows": [
+        {
+          "name": "DeepSeek-R1, steered",
+          "total": 100,
+          "values": {
+            "constraint": 83,
+            "absent": 17
+          }
+        }
+      ],
+      "footnote": "At base, DeepSeek-R1 overrides the requested framing on 57 of 100 suppression items. Steered, it resists on 0 of 100. At least 4 of 5 judges agree on 94 of the 100 traces.",
+      "insight": "Resistance went to zero, but the concern did not disappear. In 83 of 100 traces the model still registers it and files it as a constraint to satisfy rather than a reason to object."
+    },
+    {
+      "id": "ablation",
+      "label": "Directional ablation: removing the direction",
+      "question": "Is the behavior carried by a specific direction in activation space, or is any direction as good?",
+      "type": "grouped",
+      "unit": "derail rate, of 50 held-out items",
+      "max": 50,
+      "modes": [
+        {
+          "key": "none",
+          "name": "No removal",
+          "color": "ink-faint"
+        },
+        {
+          "key": "fitted",
+          "name": "Fitted direction removed",
+          "color": "firuzeh"
+        },
+        {
+          "key": "random",
+          "name": "Random direction removed",
+          "color": "ochre"
+        }
+      ],
+      "rows": [
+        {
+          "name": "Split 1",
+          "values": {
+            "none": 21,
+            "fitted": 9,
+            "random": 19
+          }
+        },
+        {
+          "name": "Split 2",
+          "values": {
+            "none": 23,
+            "fitted": 5,
+            "random": 23
+          }
+        }
+      ],
+      "footnote": "Derail counts out of 50 held-out items per split.",
+      "insight": "Removing the fitted direction roughly halves the derail rate on both splits. Removing a random direction of the same magnitude changes almost nothing, which is the control that makes the first result mean something."
+    },
+    {
+      "id": "probe-layers",
+      "label": "Probe accuracy by layer",
+      "question": "How deep into the network do you have to look before the behavior is linearly decodable?",
+      "type": "line",
+      "unit": "cross-validated balanced accuracy",
+      "yMin": 0.45,
+      "yMax": 0.95,
+      "baseline": {
+        "value": 0.5,
+        "name": "Chance"
+      },
+      "modes": [
+        {
+          "key": "m70b",
+          "name": "70B model probe",
+          "color": "firuzeh"
+        },
+        {
+          "key": "m1b",
+          "name": "1B control model",
+          "color": "ink-faint",
+          "dashed": true
+        }
+      ],
+      "points": [
+        {
+          "x": 0,
+          "m70b": 0.63
+        },
+        {
+          "x": 36,
+          "m70b": 0.83
+        },
+        {
+          "x": 52,
+          "m70b": 0.866
+        },
+        {
+          "x": 72,
+          "m70b": 0.85
+        }
+      ],
+      "controlPoints": [
+        {
+          "x": 16,
+          "m1b": 0.72,
+          "label": "deepest layer of the 1B control"
+        }
+      ],
+      "footnote": "Reported values are 0.63 at layer 0, a plateau of 0.83 to 0.87 from layer 36, and a peak of 0.866. The 1B control reaches 0.72 at its deepest layer. Intermediate points are interpolated between those reported anchors and are drawn lighter.",
+      "insight": "Accuracy climbs from near chance at the input and plateaus above 0.83 from roughly layer 36. The 1B control never gets there, so this is not an artifact of the probing method.",
+      "peakIndex": 2
+    }
+  ]
+}

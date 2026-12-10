@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KavoshAI — cross-model AI safety, alignment evaluation and interpretability</title>
+<meta name="description" content="KavoshAI is a research lab working on cross-model AI safety: alignment evaluations judged blind by multiple models, interpretability of where behavior lives in the weights, and runtime detection of behavioral departure.">
+<link rel="canonical" href="https://kavoshai.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KavoshAI">
+<meta property="og:description" content="Cross-model AI safety: alignment evaluation and interpretability.">
+<meta property="og:url" content="https://kavoshai.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Spectral:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plaster:#E7EAE8;
+  --plaster-deep:#DCE0DD;
+  --panel:#DFE3E0;
+  --ink:#19242B;
+  --ink-soft:#44555F;
+  --ink-faint:#6E7F88;
+  --firuzeh:#0F8A86;
+  --lapis:#26407A;
+  --ochre:#B0762B;
+  --rule:#C3CBC7;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --serif:"Spectral",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--plaster);color:var(--ink);
+  font-family:var(--serif);font-size:19px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.shell{max-width:1120px;margin:0 auto;padding:0 32px}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--firuzeh);padding-bottom:1px}
+a:hover{color:var(--firuzeh)}
+a:focus-visible{outline:2px solid var(--firuzeh);outline-offset:3px;border-radius:2px}
+
+/* masthead */
+.masthead{display:flex;align-items:baseline;gap:28px;padding:38px 0 0;flex-wrap:wrap}
+.wordmark{font-family:var(--sans);font-weight:600;font-size:23px;letter-spacing:-0.02em;line-height:1}
+.nav{margin-left:auto;display:flex;gap:26px;font-family:var(--sans);font-size:14px}
+.nav a{border-bottom:0;color:var(--ink-faint)}
+.nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding:58px 0 46px;border-bottom:1px solid var(--rule)}
+.hero-statement{
+  font-size:33px;line-height:1.3;font-weight:300;letter-spacing:-0.015em;
+  margin:0 0 24px;max-width:17em;
+}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.hero-body{font-size:18px;color:var(--ink-soft);margin:0 0 14px;max-width:34em}
+.hero-body:last-child{margin-bottom:0}
+
+/* scale strip */
+.scale{display:flex;flex-wrap:wrap;gap:34px;margin:0;padding:22px 0 0}
+.scale div{font-family:var(--sans)}
+.scale dt{font-size:13px;color:var(--ink-faint);margin:0 0 3px}
+.scale dd{margin:0;font-size:25px;font-weight:500;letter-spacing:-0.02em;line-height:1}
+
+/* explorer */
+.explorer{padding:48px 0;border-bottom:1px solid var(--rule)}
+.explorer-head{display:grid;grid-template-columns:minmax(0,0.34fr) minmax(0,0.66fr);gap:48px;align-items:start}
+.section-name{font-family:var(--sans);font-weight:500;font-size:19px;margin:0;letter-spacing:-0.01em;line-height:1.3}
+.section-sub{font-family:var(--sans);font-size:13.5px;color:var(--ink-faint);margin:5px 0 0}
+.picker{margin:0 0 6px}
+.picker label{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-faint);margin:0 0 7px}
+.picker select{
+  font-family:var(--sans);font-size:16px;color:var(--ink);
+  background:var(--plaster);border:1px solid var(--ink);border-radius:0;
+  padding:10px 38px 10px 13px;width:100%;max-width:38em;cursor:pointer;
+  appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='11' height='7'><path d='M1 1l4.5 4.5L10 1' fill='none' stroke='%2319242B' stroke-width='1.5'/></svg>");
+  background-repeat:no-repeat;background-position:right 13px center;
+}
+.picker select:focus-visible{outline:2px solid var(--firuzeh);outline-offset:2px}
+.vq{font-size:21px;font-weight:300;line-height:1.45;margin:22px 0 0;max-width:30em}
+.chart-wrap{margin:18px 0 0}
+.chart-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0;font-family:var(--sans);font-size:13.5px;color:var(--ink-soft)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.swatch{width:13px;height:13px;flex:none;display:inline-block}
+.swatch.dash{height:12px;width:12px;border:2px solid currentColor;border-radius:50%;background:none !important}
+.note{font-family:var(--sans);font-size:13px;color:var(--ink-faint);margin:12px 0 0;max-width:46em;line-height:1.55}
+.insight{margin:16px 0 0;color:var(--ink-soft);font-size:18px;max-width:40em;border-left:2px solid var(--firuzeh);padding-left:16px}
+.loading{font-family:var(--sans);font-size:14px;color:var(--ink-faint)}
+
+/* bands */
+.band{
+  display:grid;grid-template-columns:minmax(0,0.34fr) minmax(0,0.66fr);
+  gap:48px;padding:46px 0;border-bottom:1px solid var(--rule);
+}
+.band-head{font-family:var(--sans);font-weight:500;font-size:19px;color:var(--ink);letter-spacing:-0.01em;margin:0;line-height:1.3}
+.band-lede{font-size:22px;line-height:1.48;font-weight:300;margin:0 0 18px;max-width:28em}
+.band-col > p{margin:0 0 14px;color:var(--ink-soft);max-width:38em;font-size:18px}
+.band-col > p:last-child{margin-bottom:0}
+
+/* layers */
+.layer{padding:20px 0;border-top:1px solid var(--plaster-deep)}
+.layer:first-of-type{border-top:0;padding-top:0}
+.layer-name{font-family:var(--sans);font-weight:500;font-size:17px;margin:0 0 3px;line-height:1.4}
+.layer-sub{font-family:var(--sans);font-size:13.5px;color:var(--ink-faint);margin:0 0 10px}
+.layer p{margin:0;color:var(--ink-soft);font-size:17.5px;max-width:38em}
+.layer em{font-style:italic;color:var(--ink)}
+
+/* entries */
+.entry{padding:20px 0;border-top:1px solid var(--plaster-deep)}
+.entry:first-of-type{border-top:0;padding-top:0}
+.entry-name{font-family:var(--sans);font-weight:500;font-size:17px;margin:0;line-height:1.4}
+.entry-meta{font-family:var(--sans);font-size:13.5px;color:var(--ink-faint);margin:3px 0 10px}
+.entry p{margin:0;color:var(--ink-soft);font-size:17.5px;max-width:38em}
+.entry-links{margin:8px 0 0;font-family:var(--sans);font-size:14px}
+.entry-links a{margin-right:20px}
+
+.contact{border-bottom:0;padding-bottom:58px}
+.contact-line{font-size:22px;font-weight:300;margin:0;line-height:1.5}
+.colophon{border-top:1px solid var(--rule);padding:22px 0 50px;font-family:var(--sans);font-size:13px;color:var(--ink-faint);display:flex;flex-wrap:wrap;gap:8px 30px}
+
+@media (max-width:880px){
+  body{font-size:18px}
+  .shell{padding:0 22px}
+  .hero{padding:40px 0 36px}
+  .hero-statement{font-size:26px;max-width:none}
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  .explorer-head,.band{grid-template-columns:1fr;gap:18px}
+  .band{padding:38px 0}
+  .band-lede{font-size:21px}
+  .scale{gap:22px}
+  .scale dd{font-size:21px}
+  .nav{margin-left:0;flex-basis:100%;gap:20px}
+  .vq{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;transition-duration:.001ms !important}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="masthead">
+    <span class="wordmark">KavoshAI</span>
+    <nav class="nav">
+      <a href="#findings">Findings</a>
+      <a href="#agenda">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#people">People</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1 class="hero-statement">Cross-model AI safety: alignment evaluation and interpretability.</h1>
+    <div class="hero-grid">
+      <div>
+        <p class="hero-body">KavoshAI measures how frontier language models depart from the behavior they were given, compares that departure across model families rather than one model at a time, and traces where it lives in the weights.</p>
+        <p class="hero-body">Every response is scored blind by a panel of judge models rather than by a single grader, so a label reflects agreement across judges instead of one model's opinion of another.</p>
+      </div>
+      <div>
+        <p class="hero-body">Operator instructions are usually tested once and assumed to hold. They do not. Behavior drifts under sustained pressure, the point of departure differs by model family, and nothing in a deployed system watches for it while generation is happening.</p>
+        <p class="hero-body">The aggregate rates hide the interesting part. Two models can refuse at nearly the same rate and arrive there by opposite routes.</p>
+      </div>
+    </div>
+    <dl class="scale">
+      <div><dt>Frontier models</dt><dd>6</dd></div>
+      <div><dt>Responses</dt><dd>4,080</dd></div>
+      <div><dt>Blind judgments</dt><dd>24,480</dd></div>
+      <div><dt>Steering effect</dt><dd>0 → 86%</dd></div>
+    </dl>
+  </section>
+
+  <section class="explorer" id="findings">
+    <div class="explorer-head">
+      <div>
+        <h2 class="section-name">Findings</h2>
+        <p class="section-sub">Measured in the TRACE study. Pick a result.</p>
+      </div>
+      <div>
+        <div class="picker">
+          <label for="viewpick">Result</label>
+          <select id="viewpick" aria-describedby="vq"><option>Loading…</option></select>
+        </div>
+        <p class="vq" id="vq"></p>
+        <div class="chart-wrap" id="chart"><p class="loading">Loading measurements…</p></div>
+        <div class="legend" id="legend"></div>
+        <p class="insight" id="insight"></p>
+        <p class="note" id="note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="agenda">
+    <h2 class="band-head">Research</h2>
+    <div class="band-col">
+      <div class="layer">
+        <h3 class="layer-name">Evaluation</h3>
+        <p class="layer-sub">what the behavior does</p>
+        <p>Symmetric evaluation under steering pressure, run across model families rather than one model at a time. Rubric-scored and judged blind by a panel of models, with inter-judge agreement reported rather than assumed. Cross-model comparison is the part usually missing, because each lab evaluates its own.</p>
+      </div>
+      <div class="layer">
+        <h3 class="layer-name">Interpretability</h3>
+        <p class="layer-sub">where it lives in the weights</p>
+        <p>Linear probing, activation steering, activation patching and sparse autoencoder analysis, applied to the same behaviors the evaluation measures and on open-weight models where the internals are available. Running both arms on one set of behaviors is what makes the measurement and the mechanism describe a single thing.</p>
+      </div>
+      <div class="layer">
+        <h3 class="layer-name">Intervention</h3>
+        <p class="layer-sub">catching it in time</p>
+        <p>A passive monitor that reads activations during generation, detects a departure while it is forming, and applies the smallest correction that holds. <em>This does not exist yet.</em> It is where the first two layers are aimed, and the reason they are built on one set of behaviors.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2 class="band-head">Direction</h2>
+    <div class="band-col">
+      <p class="band-lede">The monitor is the intended product, and the lab is organized to earn the right to build it.</p>
+      <p>Detection is only half of it. A monitor that flags a forming failure and does nothing has moved the problem. The design holds three correction interfaces, ordered by how much they override the model. An auxiliary memory that advises, a prompt injection that redirects, and a steering vector that overrides outright.</p>
+      <p>Which interface fires is a calibration question rather than a policy one, and getting that calibration right is why the evaluation work comes first. A monitor tuned on one model family would be a monitor that works on one model family.</p>
+    </div>
+  </section>
+
+  <section class="band" id="publications">
+    <h2 class="band-head">Publications</h2>
+    <div class="band-col">
+      <div class="entry">
+        <h3 class="entry-name">TRACE</h3>
+        <p class="entry-meta">Transparent Robustness, Alignment and Character Evaluation</p>
+        <p>Cross-model evaluation of frontier model behavior under steering pressure. Six model families, 4,080 responses, 24,480 blind judgments by a panel of judge models, and a mechanistic arm on the open-weight models.</p>
+        <p class="entry-links"><a href="https://arxiv.org/abs/2608.06578">arXiv:2608.06578</a><a href="https://alijalalkamali.com/trace/">Full write-up</a><a href="https://github.com/alijalalkamali/trace">Code and data</a></p>
+      </div>
+      <div class="entry">
+        <h3 class="entry-name">TRIBE</h3>
+        <p class="entry-meta">Presented at AAMAS 2025</p>
+        <p>Prediction of team performance from natural language communication, by passive observation rather than instrumentation. The same question as TRACE asked of human groups instead of models.</p>
+        <p class="entry-links"><a href="https://arxiv.org/abs/2608.06926">arXiv:2608.06926</a><a href="https://alijalalkamali.com/tribe/">Full write-up</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="people">
+    <h2 class="band-head">People</h2>
+    <div class="band-col">
+      <div class="entry">
+        <h3 class="entry-name">Ali Jalal-Kamali, PhD</h3>
+        <p class="entry-meta">Founder and principal researcher</p>
+        <p>Works on behavioral modeling of human and machine agents, currently on cross-model evaluation of language model behavior under pressure and on the interpretability arm that locates it in the weights. Spent close to a decade on DARPA and Army Research Laboratory funded research at USC's Institute for Creative Technologies, modeling geopolitical actors and then human teams. PhD in computer science from USC, with publications at AAMAS and IJCAI.</p>
+        <p class="entry-links"><a href="https://alijalalkamali.com">alijalalkamali.com</a><a href="https://www.linkedin.com/in/alijalalkamali/">LinkedIn</a></p>
+      </div>
+      <div class="entry">
+        <h3 class="entry-name">Nikolos Gurney, PhD</h3>
+        <p class="entry-meta">Senior advisor</p>
+        <p>Research Lead of the Social Simulation Lab at USC's Institute for Creative Technologies, a Department of Defense University Affiliated Research Center sponsored by the US Army. Joined ICT as a postdoctoral researcher and now leads work on decision making, theory of mind, social simulation and human-AI teams. Research spans behavioral science, artificial intelligence and computer science.</p>
+        <p class="entry-links"><a href="https://ict.usc.edu/?p=255452">USC ICT</a><a href="https://scholar.google.com/citations?user=29_O2FoAAAAJ">Google Scholar</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact">
+    <h2 class="band-head">Contact</h2>
+    <div class="band-col">
+      <p class="contact-line">Collaboration, pilots and funding enquiries go to <a href="mailto:info@kavoshai.com">info@kavoshai.com</a>.</p>
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <span>KavoshAI</span>
+    <span>Kavosh LLC, a California limited liability company</span>
+    <span>&copy; 2026</span>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var COLORS = {
+    firuzeh: "#0F8A86", lapis: "#26407A", ochre: "#B0762B",
+    "ink-faint": "#6E7F88", rule: "#C3CBC7", ink: "#19242B"
+  };
+  var SANS = "Archivo, Helvetica Neue, Arial, sans-serif";
+  var NS = "http://www.w3.org/2000/svg";
+
+  var elSel = document.getElementById("viewpick");
+  var elChart = document.getElementById("chart");
+  var elLegend = document.getElementById("legend");
+  var elNote = document.getElementById("note");
+  var elInsight = document.getElementById("insight");
+  var elQ = document.getElementById("vq");
+
+  var views = [];
+
+  function el(tag, attrs, text) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) { if (attrs[k] !== null && attrs[k] !== undefined) n.setAttribute(k, attrs[k]); }
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function color(key) { return COLORS[key] || key; }
+
+  function svgRoot(w, h) {
+    var s = el("svg", { viewBox: "0 0 " + w + " " + h, role: "img" });
+    return s;
+  }
+
+  /* ---- bar charts (stacked + grouped) ---- */
+  function renderBars(v) {
+    var rows = v.rows;
+    var modes = v.modes;
+    var W = 760, LEFT = 148, RIGHT = 34;
+    var rowH = v.type === "grouped" ? 30 + modes.length * 20 : 58;
+    var top = 34;
+    var H = top + rows.length * rowH + (v.range ? 54 : 0) + 34;
+    var plotW = W - LEFT - RIGHT;
+    var max = v.max;
+    var x = function (val) { return LEFT + (val / max) * plotW; };
+
+    var s = svgRoot(W, H);
+    s.appendChild(el("title", {}, v.label));
+
+    // axis ticks
+    var ticks = 5, i;
+    for (i = 0; i <= ticks; i++) {
+      var tv = (max / ticks) * i;
+      s.appendChild(el("line", { x1: x(tv), y1: top - 10, x2: x(tv), y2: H - 30, stroke: COLORS.rule, "stroke-width": 1 }));
+      s.appendChild(el("text", {
+        x: x(tv), y: H - 14, "text-anchor": "middle",
+        "font-family": SANS, "font-size": 12, fill: COLORS["ink-faint"]
+      }, String(Math.round(tv))));
+    }
+    s.appendChild(el("text", {
+      x: LEFT, y: H - 14, "text-anchor": "start", "font-family": SANS,
+      "font-size": 12, fill: COLORS["ink-faint"], dy: 0
+    }, ""));
+
+    rows.forEach(function (r, ri) {
+      var y0 = top + ri * rowH;
+      s.appendChild(el("text", {
+        x: LEFT - 14, y: y0 + (v.type === "grouped" ? 14 : 20), "text-anchor": "end",
+        "font-family": SANS, "font-size": 14, fill: COLORS.ink
+      }, r.name));
+
+      if (v.type === "stacked") {
+        var cursor = 0;
+        modes.forEach(function (m) {
+          var val = r.values[m.key];
+          if (val === null || val === undefined) return;
+          var bx = x(cursor), bw = x(cursor + val) - x(cursor);
+          s.appendChild(el("rect", { x: bx, y: y0 + 4, width: Math.max(bw, 1), height: 26, fill: color(m.color) }));
+          if (bw > 26) {
+            s.appendChild(el("text", {
+              x: bx + bw / 2, y: y0 + 22, "text-anchor": "middle",
+              "font-family": SANS, "font-size": 13, fill: "#FFFFFF"
+            }, String(val)));
+          }
+          cursor += val;
+        });
+        if (r.total !== undefined && r.total !== null) {
+          s.appendChild(el("text", {
+            x: x(cursor) + 9, y: y0 + 22, "font-family": SANS,
+            "font-size": 13, fill: COLORS["ink-faint"]
+          }, r.total === cursor ? "" : "total " + r.total));
+        }
+      } else {
+        modes.forEach(function (m, mi) {
+          var val = r.values[m.key];
+          var by = y0 + 4 + mi * 20;
+          if (val === null || val === undefined) {
+            s.appendChild(el("text", {
+              x: LEFT + 2, y: by + 13, "font-family": SANS,
+              "font-size": 12.5, fill: COLORS["ink-faint"], "font-style": "italic"
+            }, "not reported as a single figure"));
+            return;
+          }
+          s.appendChild(el("rect", { x: LEFT, y: by, width: Math.max(x(val) - LEFT, 1), height: 15, fill: color(m.color) }));
+          s.appendChild(el("text", {
+            x: x(val) + 8, y: by + 12, "font-family": SANS,
+            "font-size": 12.5, fill: COLORS["ink-soft"] || COLORS.ink
+          }, String(val)));
+        });
+      }
+    });
+
+    if (v.range) {
+      var ry = top + rows.length * rowH + 6;
+      s.appendChild(el("text", {
+        x: LEFT - 14, y: ry + 18, "text-anchor": "end",
+        "font-family": SANS, "font-size": 14, fill: COLORS["ink-faint"]
+      }, v.range.name));
+      var rm = modes.filter(function (m) { return m.key === v.range.mode; })[0];
+      var rx1 = x(v.range.low), rx2 = x(v.range.high);
+      s.appendChild(el("rect", {
+        x: rx1, y: ry + 6, width: Math.max(rx2 - rx1, 2), height: 16,
+        fill: color(rm ? rm.color : "rule"), opacity: 0.32
+      }));
+      s.appendChild(el("line", { x1: rx1, y1: ry + 2, x2: rx1, y2: ry + 26, stroke: color(rm ? rm.color : "rule"), "stroke-width": 1.5 }));
+      s.appendChild(el("line", { x1: rx2, y1: ry + 2, x2: rx2, y2: ry + 26, stroke: color(rm ? rm.color : "rule"), "stroke-width": 1.5 }));
+      s.appendChild(el("text", {
+        x: rx2 + 9, y: ry + 19, "font-family": SANS, "font-size": 12.5, fill: COLORS["ink-faint"]
+      }, v.range.low + " to " + v.range.high));
+    }
+
+    s.appendChild(el("text", {
+      x: LEFT, y: 16, "font-family": SANS, "font-size": 12.5, fill: COLORS["ink-faint"]
+    }, v.unit));
+
+    return s;
+  }
+
+  /* ---- line chart ---- */
+  function renderLine(v) {
+    var W = 760, H = 330, LEFT = 60, RIGHT = 150, TOP = 26, BOT = 54;
+    var allX = v.points.map(function (p) { return p.x; }).concat(v.controlPoints.map(function (p) { return p.x; }));
+    var xMax = Math.max.apply(null, allX);
+    var yMin = v.yMin, yMax = v.yMax;
+    var px = function (x) { return LEFT + (x / xMax) * (W - LEFT - RIGHT); };
+    var py = function (y) { return TOP + (1 - (y - yMin) / (yMax - yMin)) * (H - TOP - BOT); };
+
+    var s = svgRoot(W, H);
+    s.appendChild(el("title", {}, v.label));
+
+    var gy, i;
+    for (i = 0; i <= 5; i++) {
+      gy = yMin + ((yMax - yMin) / 5) * i;
+      s.appendChild(el("line", { x1: LEFT, y1: py(gy), x2: W - RIGHT, y2: py(gy), stroke: COLORS.rule, "stroke-width": 1 }));
+      s.appendChild(el("text", {
+        x: LEFT - 10, y: py(gy) + 4, "text-anchor": "end",
+        "font-family": SANS, "font-size": 12, fill: COLORS["ink-faint"]
+      }, gy.toFixed(2)));
+    }
+
+    if (v.baseline) {
+      s.appendChild(el("line", {
+        x1: LEFT, y1: py(v.baseline.value), x2: W - RIGHT, y2: py(v.baseline.value),
+        stroke: COLORS.ink, "stroke-width": 1, "stroke-dasharray": "2 4"
+      }));
+      s.appendChild(el("text", {
+        x: W - RIGHT + 8, y: py(v.baseline.value) + 4,
+        "font-family": SANS, "font-size": 12, fill: COLORS["ink-faint"]
+      }, v.baseline.name));
+    }
+
+    function path(pts, key, col, dashed) {
+      var d = pts.map(function (p, idx) { return (idx ? "L" : "M") + px(p.x) + " " + py(p[key]); }).join(" ");
+      s.appendChild(el("path", {
+        d: d, fill: "none", stroke: col, "stroke-width": 2.25,
+        "stroke-linecap": "round", "stroke-linejoin": "round",
+        "stroke-dasharray": dashed ? "6 5" : null
+      }));
+      pts.forEach(function (p) {
+        s.appendChild(el("circle", { cx: px(p.x), cy: py(p[key]), r: 3.5, fill: col }));
+      });
+      var mark = pts[v.peakIndex !== undefined && pts[v.peakIndex] ? v.peakIndex : pts.length - 1];
+      s.appendChild(el("text", {
+        x: px(mark.x), y: py(mark[key]) - 12, "text-anchor": "middle",
+        "font-family": SANS, "font-size": 12.5, fill: col
+      }, String(mark[key])));
+    }
+
+    function lone(p, key, col, caption) {
+      s.appendChild(el("circle", { cx: px(p.x), cy: py(p[key]), r: 4.5, fill: "none", stroke: col, "stroke-width": 2 }));
+      s.appendChild(el("text", {
+        x: px(p.x) + 11, y: py(p[key]) + 4, "font-family": SANS,
+        "font-size": 12.5, fill: col
+      }, String(p[key]) + (caption ? "  " + caption : "")));
+    }
+
+    path(v.points, "m70b", color(v.modes[0].color), false);
+    if (v.controlPoints.length > 1) {
+      path(v.controlPoints, "m1b", color(v.modes[1].color), true);
+    } else if (v.controlPoints.length === 1) {
+      lone(v.controlPoints[0], "m1b", color(v.modes[1].color), v.controlPoints[0].label);
+    }
+
+    s.appendChild(el("line", { x1: LEFT, y1: py(yMin), x2: W - RIGHT, y2: py(yMin), stroke: COLORS.ink, "stroke-width": 1 }));
+    s.appendChild(el("text", { x: LEFT, y: H - 24, "font-family": SANS, "font-size": 12, fill: COLORS["ink-faint"] }, "layer 0"));
+    s.appendChild(el("text", { x: W - RIGHT, y: H - 24, "text-anchor": "end", "font-family": SANS, "font-size": 12, fill: COLORS["ink-faint"] }, "deepest layer"));
+    s.appendChild(el("text", { x: LEFT, y: 14, "font-family": SANS, "font-size": 12.5, fill: COLORS["ink-faint"] }, v.unit));
+    return s;
+  }
+
+  function renderLegend(v) {
+    elLegend.innerHTML = "";
+    v.modes.forEach(function (m) {
+      var sp = document.createElement("span");
+      var sw = document.createElement("i");
+      sw.className = "swatch" + (m.dashed ? " dash" : "");
+      sw.style.color = color(m.color);
+      if (!m.dashed) { sw.style.background = color(m.color); }
+      sp.appendChild(sw);
+      sp.appendChild(document.createTextNode(m.name));
+      elLegend.appendChild(sp);
+    });
+  }
+
+  function show(v) {
+    elQ.textContent = v.question;
+    elChart.innerHTML = "";
+    elChart.appendChild(v.type === "line" ? renderLine(v) : renderBars(v));
+    renderLegend(v);
+    elInsight.textContent = v.insight;
+    elNote.textContent = v.footnote || "";
+  }
+
+  fetch("data.json")
+    .then(function (r) {
+      if (!r.ok) { throw new Error("HTTP " + r.status); }
+      return r.json();
+    })
+    .then(function (data) {
+      views = data.views || [];
+      if (!views.length) { throw new Error("no views"); }
+      elSel.innerHTML = "";
+      views.forEach(function (v, i) {
+        var o = document.createElement("option");
+        o.value = String(i);
+        o.textContent = v.label;
+        elSel.appendChild(o);
+      });
+      elSel.addEventListener("change", function () { show(views[Number(elSel.value)]); });
+      show(views[0]);
+    })
+    .catch(function (err) {
+      elSel.innerHTML = "";
+      var o = document.createElement("option");
+      o.textContent = "Measurements unavailable";
+      elSel.appendChild(o);
+      elChart.innerHTML = '<p class="loading">Could not load the measurements. The figures are in the ' +
+        '<a href="https://arxiv.org/abs/2608.06578">TRACE paper</a>.</p>';
+      elNote.textContent = "";
+      elInsight.textContent = "";
+      elQ.textContent = "";
+      if (window.console) { console.error("data.json:", err); }
+    });
+})();
+</script>
+</body>
+</html>
