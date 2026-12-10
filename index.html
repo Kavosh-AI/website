@@ -474,7 +474,9 @@ table.matrix th.tot{background:rgba(0,0,0,.028);font-size:12px;color:var(--ink-f
   }
   window.addEventListener("resize", redraw);
 
-  fetch("data.json")
+  // no-cache revalidates against the ETag, so editing data.json can never leave
+  // a stale copy paired with newly deployed code.
+  fetch("data.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) { throw new Error("HTTP " + r.status); } return r.json(); })
     .then(function (data) {
       D = data;
